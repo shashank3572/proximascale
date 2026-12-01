@@ -316,3 +316,52 @@ See **`docs/DEMO_TROUBLESHOOTING.md`** — symptom → check → fix, covering D
 unavailable, stopped container, stale metrics, insufficient observations,
 missing model artifacts, request-rate failures, worker startup and dashboard
 failures. Metric units and definitions are in **`docs/METRICS.md`**.
+
+---
+
+## 11. Reproducing the 2026-11-29 run, and what it does and does not show
+
+**Configuration.** The 29 November run used a configuration that was untracked
+at the time (`config_live_test.yaml`, `min_containers: 5`). It is now committed
+as **`config_live.yaml`** with the values exactly as they were in force, and a
+header stating that it is a demonstration configuration, **not** the
+configuration the research metrics were produced with. Research numbers come
+from `config.yaml` only.
+
+```powershell
+python main.py --config config_live.yaml --interval 30
+```
+
+**Evidence.** `results/demo_2026-11-29/` (tracked) holds the telemetry CSV and
+the decision-log rows for that run, with a README describing each file.
+
+**What was measured** (from `results/demo_2026-11-29/`):
+
+| | |
+|---|---|
+| Idle before the spike | 0.02 % CPU |
+| First saturated sample | `23:13:12`, CPU 100.0 |
+| Scale-up | `23:13:34`, `reason=cpu_high`, replicas 5 → 6, `forecast_mode=delta_calibrated` |
+| Scale-down | `23:16:47`, `reason=cpu_low`, replicas 6 → 5 (after the 180 s cooldown) |
+
+**What to say, and what not to say.**
+
+> The loop detected the high load at the **first saturated observation** and
+> added one worker from the configured minimum of five; it returned to five
+> after the spike and the cooldown. This demonstrates monitoring,
+> threshold-based decision-making and worker-pool actuation. It does **not**
+> demonstrate advance anticipation: the previous poll was 0.02 % and the spike
+> saturates within one 30 s interval, so the lead time was 0 s.
+
+Do **not** claim that:
+
+* the run anticipated the spike (it reacted at the first saturated sample);
+* the added worker served application traffic or improved throughput or
+  latency (there is no load balancer; the worker idled);
+* a specific request count or Locust user count for 29 November — no Locust or
+  collector log exists for that date, so "224 requests / 20 users / 120 s" is
+  withdrawn.
+
+Forecast lead time (58.2 s at the 90 s horizon) is an **offline result on
+synthetic data** for the absolute forecaster, and the deployed delta-calibrated
+predictor has ~2.5 s of lead on the same data. State which one you mean.

@@ -1,0 +1,8 @@
+metric,absolute,delta_calibrated,delta_minus_absolute
+RMSE,4.34744,5.56107,1.21363
+MAE,2.6789,3.68028,1.00138
+mean bias,-0.230549,-0.0865481,0.144001
+mean lead time (s),58.1667,2.5,-55.6667
+95% upper-bound coverage,0.94851,0.890916,-0.057594
+coverage above 75% CPU,0.804037,0.749725,-0.0543119
+mean bound width (pp),5.26289,5.26288,-4.50745e-06

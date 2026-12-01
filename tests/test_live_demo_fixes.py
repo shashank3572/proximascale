@@ -60,6 +60,10 @@ def test_upper_bound_risk_fires_again_after_cooldown_expires(engine):
 
 
 def test_anomaly_still_bypasses_cooldown(engine):
+    # This test pins the COOLDOWN bypass, so the scale-up spacing (audit B4,
+    # anomaly_min_interval_seconds, now declared in config.yaml) is switched
+    # off here. tests/test_anomaly_interval.py covers the spacing itself.
+    engine.cfg["anomaly_min_interval_seconds"] = 0
     engine.evaluate(predicted_cpu=90.0, upper_bound=95.0, anomaly_flag=False)
     r = engine.evaluate(predicted_cpu=10.0, upper_bound=None, anomaly_flag=True)
     assert r == "scale_up"

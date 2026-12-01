@@ -1,0 +1,72 @@
+# config_live.yaml — LIVE DEMONSTRATION CONFIGURATION (NOT the research configuration).
+#
+# This is the configuration the 2026-11-29 live run actually used. It was
+# previously untracked as config_live_test.yaml, so the demo could not be
+# reproduced from the repository. It is committed here under a clear name,
+# with the values EXACTLY as they were in force, so the run is reproducible.
+#
+# DO NOT quote any number from a run of this file as a research result.
+# The research/experimental configuration is config.yaml, and the results
+# quoted in the README, docs/model_evaluation.md and the paper come from
+# config.yaml only (see docs/FINAL_SUBMISSION_REPAIR_REPORT.md).
+#
+# WHY IT IS NOT config.yaml:
+#   min_containers: 5       the demo started with five workers already running,
+#                           so a scale-up (5 -> 6) and a scale-down (6 -> 5)
+#                           are both visible within a short panel run. The
+#                           research replay starts at min_containers: 1.
+#   adaptive_floor_lower: 15
+#                           the value in force on 29 Nov (lowered from 30 on
+#                           24 Nov). It is NOT the validated value: see
+#                           config.yaml. It did not change the demo's single
+#                           cpu_high decision, but it is not a research setting.
+#
+# Otherwise identical to config.yaml as it stood on 2026-11-29.
+#
+# Usage:
+#   python main.py --config config_live.yaml --interval 30
+
+image: proximascale-worker:latest
+container_prefix: proximascale-worker
+
+min_containers: 5                     # demo floor: capacity is visible from the start
+max_containers: 10
+
+cpu_quota: 50000
+mem_limit: "256m"
+cpu_period: 100000
+
+cpu_upper_threshold: 75.0
+cpu_lower_threshold: 30.0
+
+adaptive_window: 30
+adaptive_k: 1.5
+adaptive_min_samples: 10
+adaptive_floor_upper: 60.0
+adaptive_ceil_upper: 90.0
+adaptive_floor_lower: 15.0            # value in force on 29 Nov; NOT validated
+adaptive_ceil_lower: 45.0
+adaptive_min_band: 10.0
+
+cooldown_seconds: 180
+tick_seconds: 3
+
+use_anomaly_bypass: false
+use_upper_bound_risk: false
+scale_up_on_current_cpu: false
+
+# Audit B4: declared explicitly so the anomaly branch can never bypass the
+# cooldown if use_anomaly_bypass is ever turned on here. It cannot change the
+# 29 Nov behaviour: the bypass was off in that run.
+anomaly_min_interval_seconds: 180
+
+scale_down_max_current_cpu: 75.0
+
+scale_down_strategy: newest
+
+anomaly_z_threshold: 2.5
+anomaly_min_cpu_percent: 5.0
+
+restart_policy: unless-stopped
+worker_health_check: true
+readiness_timeout_seconds: 20

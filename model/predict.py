@@ -33,6 +33,7 @@ at the residual-stacking LSTM artifact; see model/saved/README.md.
 
 import json
 import logging
+import math
 import os
 import sys
 import pickle
@@ -53,7 +54,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # enforces the same order for every other entry point (pytest, main.py,
 # streamlit); this block keeps THIS module correct on its own too.
 from lstm_model import MODEL_PATH, HORIZON
-from preprocessing import scale_features, load_scaler, WINDOW_SIZE
+from preprocessing import FEATURE_COLS, scale_features, load_scaler, WINDOW_SIZE
 from prophet_model import load_prophet_model, get_prophet_fitted
 from uncertainty import predict_with_uncertainty
 from anomaly import is_anomaly
@@ -72,21 +73,59 @@ TRAINING_DATA_HINT_PATH = THIS_DIR.parent / "data" / "collected" / "metrics.csv"
 
 SAMPLING_INTERVAL_SECONDS = 30   # must match prophet_model.py's DEFAULT_FREQ ("30s")
 
-# v2 model (evaluation model search winner, see model/forecaster.py): Prophet +
-# residual LSTM over 30 readings with Prophet's forecast as input. Used when
-# the window holds at least V2_WINDOW readings; shorter windows (the first
-# 15 minutes after a cold start) use the original 10-reading model above.
-# The served bundle is v4: v3's model (dropout 0.1) trained on the original
-# data plus data with varied spike shapes, so it also forecasts spikes that
-# ramp differently (results/unseen). PROXIMASCALE_MODEL=v3 or =v2 serves an
-# earlier bundle; =legacy, or removing the folder, serves the original only.
+# Bundle model (evaluation model search winner, see model/forecaster.py):
+# Prophet + residual LSTM over 30 readings with Prophet's forecast as input.
+# Used when the window holds at least BUNDLE_WINDOW readings; shorter windows
+# (the first 15 minutes after a cold start) use the original 10-reading model
+# above.
+#
+# The served bundle is v4: hx3_drop10 (dropout 0.1, 30-reading window, five
+# input channels) trained on the original data plus data with varied spike
+# shapes. model/saved/proximascale_v4/ is the ONLY bundle in this repository;
+# proximascale_v2/ and proximascale_v3/ are absent, so requesting one is a hard
+# error rather than a silent fallback to the 10-reading model (audit F6/A5).
+# PROXIMASCALE_MODEL=legacy serves the original 10-reading model only.
 _BUNDLES = {"v2": "proximascale_v2", "v3": "proximascale_v3", "v4": "proximascale_v4"}
-BUNDLE_DIR = SAVED_DIR / _BUNDLES.get(os.environ.get("PROXIMASCALE_MODEL", "").lower(),
-                                      "proximascale_v4")
+DEFAULT_BUNDLE = "v4"
+
+
+def resolve_bundle_dir(requested, saved_dir=None):
+    """Map PROXIMASCALE_MODEL to a bundle folder, or None for the legacy model.
+
+    unset / ''      -> the default bundle (v4)
+    'legacy'        -> None (the original 10-reading model)
+    'v2'/'v3'/'v4'  -> that bundle, which MUST exist and have a config.json
+    anything else   -> ValueError
+
+    Silently serving a different model from the one requested makes every
+    downstream number unattributable, so a missing or unknown bundle raises.
+    """
+    saved_dir = Path(saved_dir) if saved_dir is not None else SAVED_DIR
+    name = (requested or "").strip().lower()
+    if not name:
+        name = DEFAULT_BUNDLE
+    if name == "legacy":
+        return None
+    if name not in _BUNDLES:
+        raise ValueError(
+            f"PROXIMASCALE_MODEL={requested!r} is not a known model bundle; use one "
+            f"of {sorted(_BUNDLES)}, or 'legacy' for the original 10-reading model.")
+    folder = saved_dir / _BUNDLES[name]
+    if not (folder / "config.json").is_file():
+        raise FileNotFoundError(
+            f"PROXIMASCALE_MODEL={requested!r} requests the {_BUNDLES[name]} bundle, "
+            f"but {folder} is not present in this checkout. Refusing to fall back to "
+            f"a different model; unset PROXIMASCALE_MODEL to serve "
+            f"{_BUNDLES[DEFAULT_BUNDLE]}, or set it to 'legacy' for the original "
+            "10-reading model.")
+    return folder
+
+
+BUNDLE_DIR = resolve_bundle_dir(os.environ.get("PROXIMASCALE_MODEL"))
 
 
 def _bundle_config():
-    if os.environ.get("PROXIMASCALE_MODEL", "").lower() == "legacy":
+    if BUNDLE_DIR is None:
         return None
     try:
         return json.loads((BUNDLE_DIR / "config.json").read_text(encoding="utf-8"))
@@ -95,9 +134,10 @@ def _bundle_config():
 
 
 _BUNDLE_CONFIG = _bundle_config()
-V2_WINDOW = int(_BUNDLE_CONFIG["window"]) if _BUNDLE_CONFIG else None
-# Readings a caller should pass: enough for the v2 model when it is installed.
-HISTORY_SIZE = max(WINDOW_SIZE, V2_WINDOW or 0)
+BUNDLE_WINDOW = int(_BUNDLE_CONFIG["window"]) if _BUNDLE_CONFIG else None
+V2_WINDOW = BUNDLE_WINDOW          # historical name, kept for existing callers
+# Readings a caller should pass: enough for the bundle model when installed.
+HISTORY_SIZE = max(WINDOW_SIZE, BUNDLE_WINDOW or 0)
 
 # ---------------------------------------------------------------------------
 # Live calibration (C2/C5)
@@ -186,37 +226,61 @@ def _warn_once(key: str, message: str) -> None:
         print(f"[ProximaScale] WARNING: {message}")
 
 
-def check_feature_ranges(df, scaler) -> list:
+def check_feature_ranges(df, scaler, names=None) -> list:
     """Detect live inputs outside the TRAINING scaler's fitted range (M5).
 
     A MinMaxScaler extrapolates: a memory reading of 0.7% against a fitted
-    range of [10.8, 62.9] maps to ~-0.19, and a request rate of 3 against
+    range of [22.0, 82.0] maps below 0, and a request rate of 3 against
     [0, 1446] maps to ~0.002. The model then sees a feature channel that is
     almost constant near the bottom of its training distribution. That is a
     distribution shift, not a bug in the scaler -- the honest response is to
     report it once and let the caller decide (retraining is the real fix).
 
+    Audit B1: every channel the scaler was fitted on is checked, in the
+    bundle's own feature order. For v4 that is all FIVE channels
+    (cpu_percent, memory_percent, request_rate, yhat, yhat_f3). The two
+    Prophet channels used to be skipped, and they are the most extrapolated
+    inputs the live loop produces (Prophet is evaluated far past its fit end),
+    so the old check could not report the worst offender.
+
+    Inputs are reported, never silently clipped: clipping would hide the
+    distribution shift from the operator and from the research record.
+
     Non-fatal by design: returns a list of human-readable notes.
     """
     notes = []
     try:
-        names = ["cpu_percent", "memory_percent", "request_rate"]
         lo = getattr(scaler, "data_min_", None)
         hi = getattr(scaler, "data_max_", None)
         if lo is None or hi is None:
             return notes
+        if names is None:
+            # No explicit order given: fall back to the legacy three-channel
+            # order, and only when the scaler has that many channels.
+            names = list(FEATURE_COLS) if len(lo) <= len(FEATURE_COLS) else []
+        non_finite = (float("inf"), float("-inf"))
         for i, name in enumerate(names):
             if i >= len(lo) or name not in df.columns:
                 continue
-            values = pd.to_numeric(df[name], errors="coerce").dropna()
+            raw = pd.to_numeric(df[name], errors="coerce")
+            invalid = int(raw.isna().sum() + raw.isin(non_finite).sum())
+            values = raw[raw.notna() & ~raw.isin(non_finite)]
+            if invalid:
+                note = (f"feature '{name}' has {invalid} missing or non-finite "
+                        f"value(s) in the live window; the model sees an "
+                        f"extrapolated channel.")
+                notes.append(note)
+                _warn_once(f"range:{name}:invalid", note)
             if values.empty:
                 continue
             vmin, vmax = float(values.min()), float(values.max())
-            if vmin < float(lo[i]) or vmax > float(hi[i]):
+            low, high = float(lo[i]), float(hi[i])
+            if vmin < low or vmax > high:
+                overshoot = max(low - vmin, vmax - high)
                 note = (f"feature '{name}' live range [{vmin:.2f}, {vmax:.2f}] is "
-                        f"outside the training range [{float(lo[i]):.2f}, "
-                        f"{float(hi[i]):.2f}]; the model sees an extrapolated "
-                        f"input channel. Consider retraining on live-scale data.")
+                        f"outside the training range [{low:.2f}, {high:.2f}] by "
+                        f"{overshoot:.2f}; the model sees an extrapolated input "
+                        f"channel. Consider retraining on live-scale data.")
                 notes.append(note)
                 _warn_once(f"range:{name}", note)
     except Exception as e:                      # diagnostics must never break a forecast
@@ -252,6 +316,43 @@ def _to_dicts(window):
     if window and hasattr(window[0], "to_dict"):
         return [record.to_dict() for record in window]
     return list(window)
+
+
+def _sanitize_readings(window):
+    """Recovery fix R5: the collector writes request_rate = -1 when the app's
+    request counter is unreachable (a visible sentinel in the CSV). A negative
+    rate is not a measurement and is outside every scaler's fitted range, so
+    it never reaches the model: it is replaced by the newest valid rate
+    before it in the window (0.0 if there is none). Non-numeric values are
+    treated the same way. Returns new dicts; the caller's list is untouched."""
+    out, last_valid = [], None
+    for reading in window:
+        reading = dict(reading)
+        try:
+            rate = float(reading.get("request_rate", 0.0))
+        except (TypeError, ValueError):
+            rate = float("nan")
+        if not math.isfinite(rate) or rate < 0:
+            _warn_once("request_rate_sentinel",
+                       "request_rate unavailable (sentinel/negative) in the live window; "
+                       "using the last valid rate instead")
+            rate = last_valid if last_valid is not None else 0.0
+        else:
+            last_valid = rate
+        reading["request_rate"] = rate
+        out.append(reading)
+    return out
+
+
+def _finite_pct(value, name):
+    """Recovery fix R2: clamp a CPU % into 0-100, but REFUSE a non-finite
+    value. min(100, max(0, nan)) is 0.0 in Python, so a NaN forecast used to
+    reach the engine as "0 % CPU", i.e. a scale-down signal. Raising here
+    sends predict_load() to its explicit fallback instead."""
+    value = float(value)
+    if not math.isfinite(value):
+        raise ValueError(f"non-finite {name}: {value!r}")
+    return min(100.0, max(0.0, value))
 
 
 def _load_artifacts():
@@ -365,9 +466,12 @@ def predict_load(window, n_passes=None):
     global FORECAST_MODE, _live_offset
     # Accept MetricRecord objects from monitoring.storage
     # and dictionaries from tests/direct callers.
-    window = _to_dicts(window)
+    window = _sanitize_readings(_to_dicts(window))
 
-    current_cpu = float(window[-1].get("cpu_percent", 0.0)) if window else 0.0
+    try:
+        current_cpu = float(window[-1].get("cpu_percent", 0.0)) if window else 0.0
+    except (TypeError, ValueError):
+        current_cpu = float("nan")
 
     try:
         if len(window) < WINDOW_SIZE:
@@ -418,7 +522,9 @@ def predict_load(window, n_passes=None):
         model_now = prophet_now + uncertainty["mean"][0]
         predicted_load, upper_bound, offset = _apply_live_calibration(
             predicted_load, upper_bound, model_now, current_cpu)
-        FORECAST_MODE = "delta_calibrated" if calibration_enabled() else "absolute"
+        # The 10-reading cold-start model is NOT the evaluated v4 bundle: its
+        # mode is labelled so logs and the dashboard can tell them apart.
+        FORECAST_MODE = "legacy_" + ("delta_calibrated" if calibration_enabled() else "absolute")
         if offset:
             logger.debug("live calibration offset %+.2f (model_now=%.2f, live=%.2f)",
                          offset, model_now, current_cpu)
@@ -428,8 +534,8 @@ def predict_load(window, n_passes=None):
         # container was pegged at 100); clamping keeps the decision engine's
         # thresholds meaningful. The clamp preserves ORDER, so a bound above
         # 100 still reads as "very high risk" to the engine.
-        predicted_load = min(100.0, max(0.0, predicted_load))
-        upper_bound = min(100.0, max(0.0, upper_bound))
+        predicted_load = _finite_pct(predicted_load, "forecast")
+        upper_bound = _finite_pct(upper_bound, "upper bound")
 
         # Sanity check against the TRAINING scaler's fitted range: a MinMax
         # scaler projects anything outside [min, max] outside [0, 1] too, so
@@ -450,7 +556,7 @@ def predict_load(window, n_passes=None):
             pass
 
         # M5: report live/training distribution shifts once per process.
-        check_feature_ranges(pd.DataFrame(window), _scaler)
+        check_feature_ranges(pd.DataFrame(window), _scaler, FEATURE_COLS)
 
         anomaly_flag = is_anomaly(corrected_cpu)
 
@@ -466,6 +572,12 @@ def predict_load(window, n_passes=None):
         # The degraded path re-anchors too, so it cannot inherit a stale
         # absolute baseline either.
         _live_offset = None
+        if not math.isfinite(current_cpu):
+            # No usable reading either: report "unknown" (NaN), which the
+            # engine turns into a hold (reason invalid_forecast), instead of
+            # a 0 % forecast that would read as a scale-down signal.
+            FORECAST_MODE = "unavailable"
+            return float("nan"), float("nan"), False
         fallback_mean = min(100.0, max(0.0, current_cpu * 1.15))
         fallback_upper = min(100.0, max(0.0, current_cpu * 1.3))
         return float(fallback_mean), float(fallback_upper), False
@@ -500,10 +612,10 @@ def _predict_v2(window, n_passes=None):
         mean, upper, model_now, current_cpu)
     FORECAST_MODE = "delta_calibrated" if calibration_enabled() else "absolute"
 
-    check_feature_ranges(df, fc.members[0][1])
+    check_feature_ranges(df, fc.members[0][1], fc.inputs)
 
-    predicted_load = min(100.0, max(0.0, calibrated))
-    upper_bound = min(100.0, max(0.0, calibrated_upper))
+    predicted_load = _finite_pct(calibrated, "forecast")
+    upper_bound = _finite_pct(calibrated_upper, "upper bound")
     recent = pd.DataFrame(window[-WINDOW_SIZE:])
     if "post_scaling" not in recent.columns:
         recent["post_scaling"] = False
@@ -537,5 +649,27 @@ if __name__ == "__main__":
     assert fallback_result[2] is False, "Fallback must report is_anomaly=False"
     assert 0.0 <= fallback_result[0] <= 100.0
     assert 0.0 <= fallback_result[1] <= 100.0
+
+    # ---- The SERVED path: HISTORY_SIZE readings -> the v4 bundle ----------
+    # The block above exercises the 10-reading cold-start model. That is not
+    # what the system serves once 30 readings exist, so it is checked here:
+    # window 30, five input channels, 90 s horizon, delta-calibrated output.
+    if HISTORY_SIZE > WINDOW_SIZE:
+        history = df.tail(HISTORY_SIZE)[["timestamp", "cpu_percent", "memory_percent",
+                                        "request_rate"]].to_dict("records")
+        forecaster = _load_forecaster()
+        assert forecaster.window == HISTORY_SIZE, (
+            f"bundle window {forecaster.window} != HISTORY_SIZE {HISTORY_SIZE}")
+        assert len(forecaster.inputs) == 5, (
+            f"the v4 bundle takes 5 channels, got {forecaster.inputs}")
+        v4_pred, v4_upper, v4_flag = predict_load(history)
+        assert math.isfinite(v4_pred) and math.isfinite(v4_upper), "non-finite v4 output"
+        assert 0.0 <= v4_pred <= 100.0 and 0.0 <= v4_upper <= 100.0, "v4 output out of range"
+        assert v4_upper >= v4_pred - 1e-6, "upper bound sits below the mean"
+        assert isinstance(v4_flag, bool)
+        assert get_forecast_mode() == "delta_calibrated", get_forecast_mode()
+        print(f"[ProximaScale] v4 path: {forecaster.window} readings, "
+              f"{len(forecaster.inputs)} channels, mode={get_forecast_mode()}, "
+              f"predicted={v4_pred:.2f}, upper={v4_upper:.2f}, anomaly={v4_flag}")
 
     print("[ProximaScale] predict_load() self-test PASSED.")

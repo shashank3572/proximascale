@@ -53,10 +53,31 @@ def test_window_is_seconds_not_minutes(tmp_log):
     assert collector.is_post_scaling() is False
 
 
-def test_uses_latest_event(tmp_log):
+def test_uses_latest_scale_up_event(tmp_log):
     now = time.time()
     _write(tmp_log, [
         {"action": "scale_up", "timestamp": now - 1000, "expires_after_steps": 60},
+        {"action": "scale_up", "timestamp": now - 5, "expires_after_steps": 60},
+    ])
+    assert collector.is_post_scaling() is True
+
+
+def test_scale_down_does_not_mark_post_scaling(tmp_log):
+    """Recovery fix R6 (was test_uses_latest_event, which expected True here).
+    The training data's post_scaling rows follow ADDED capacity only; after a
+    scale-down the counterfactual blend would pull a rising load down."""
+    now = time.time()
+    _write(tmp_log, [
+        {"action": "scale_up", "timestamp": now - 1000, "expires_after_steps": 60},
+        {"action": "scale_down", "timestamp": now - 5, "expires_after_steps": 60},
+    ])
+    assert collector.is_post_scaling() is False
+
+
+def test_recent_scale_up_still_counts_after_a_later_scale_down(tmp_log):
+    now = time.time()
+    _write(tmp_log, [
+        {"action": "scale_up", "timestamp": now - 30, "expires_after_steps": 60},
         {"action": "scale_down", "timestamp": now - 5, "expires_after_steps": 60},
     ])
     assert collector.is_post_scaling() is True

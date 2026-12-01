@@ -1,0 +1,58 @@
+{
+  "created": "2026-12-01T13:52:38",
+  "source_dump": "results/eval_dump/v4_verify",
+  "derived_dump": "results/eval_dump/v4_verify_delta",
+  "n_seeds": 5,
+  "n_windows": 17988,
+  "spike_onsets": 36,
+  "spike_threshold": 75.0,
+  "definitions": {
+    "absolute": "predict_load = clip(hybrid_mean_t3, 0, 100): the bundle's Prophet + residual output (what Table II scores)",
+    "delta_calibrated": "predict_load = clip(hybrid_mean_t3 + offset, 0, 100) with offset = current_cpu - hybrid_mean_t1, i.e. the value the live control loop serves (model/predict.py::_predict_v2)",
+    "lead_time": "evaluate.py::_lead_time_for_method on the t+3 series at the 75% threshold (same definition as Table II)"
+  },
+  "summary": [
+    {
+      "metric": "RMSE",
+      "absolute": 4.347441162173885,
+      "delta_calibrated": 5.561068867498131,
+      "delta_minus_absolute": 1.213627705324246
+    },
+    {
+      "metric": "MAE",
+      "absolute": 2.6789001618857013,
+      "delta_calibrated": 3.680276262397153,
+      "delta_minus_absolute": 1.0013761005114517
+    },
+    {
+      "metric": "mean bias",
+      "absolute": -0.23054943740271291,
+      "delta_calibrated": -0.08654807160329107,
+      "delta_minus_absolute": 0.14400136579942185
+    },
+    {
+      "metric": "mean lead time (s)",
+      "absolute": 58.16666666666667,
+      "delta_calibrated": 2.5000000000000004,
+      "delta_minus_absolute": -55.66666666666667
+    },
+    {
+      "metric": "95% upper-bound coverage",
+      "absolute": 0.9485101178563486,
+      "delta_calibrated": 0.890916166333111,
+      "delta_minus_absolute": -0.05759395152323765
+    },
+    {
+      "metric": "coverage above 75% CPU",
+      "absolute": 0.8040366972477064,
+      "delta_calibrated": 0.7497247706422019,
+      "delta_minus_absolute": -0.054311926605504546
+    },
+    {
+      "metric": "mean bound width (pp)",
+      "absolute": 5.262886882366022,
+      "delta_calibrated": 5.262882374916612,
+      "delta_minus_absolute": -4.507449410162678e-06
+    }
+  ]
+}

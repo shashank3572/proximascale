@@ -30,21 +30,46 @@ of real traffic.
 
 ## Results on the test split (Table II windows, 17,988 decisions = 6.25 days)
 
-| | Original (published) | Original, fair | **v4 (served)** |
+| | Original (published, early-stopped on test) | Original, fair | **v4 (absolute)** |
 |---|---|---|---|
 | RMSE / MAE | 5.09 / 3.06 | 5.13 / 3.09 | **4.35 / 2.68** |
 | Lead time at 75% | 57.5 s | 53.3 s | **58.2 s** |
 | Forecast false alarms / day | 0.48 | 0.96 | **0** |
 | 95% bound coverage | 55% (raw 2 sigma) | | **94.9%** (calibrated) |
 
-Decisions (`decision_replay.py`, P4 = original live config, P9 = tuned `config.yaml`):
+The `v4 (absolute)` column scores the bundle's own output, `forecaster.forecast()`.
+The live control loop serves a **delta-calibrated** version of it
+(`model/predict.py::_apply_live_calibration`), which is a different predictor:
 
-| | P4, original engine | **P9, tuned engine, v4** |
+| | v4 absolute | v4 delta-calibrated (as deployed) |
 |---|---|---|
-| Spikes with a scale-up 30-90 s ahead | 20 / 36 | **36 / 36** |
-| False scale-ups / day | 44 | **0** |
-| Reversals within 5 min | 294 | **0** |
-| Mean replicas | 5.9 | **2.67** |
+| RMSE / MAE | **4.35 / 2.68** | 5.56 / 3.68 |
+| Lead time at 75% | **58.2 s** | 2.5 s |
+| 95% bound coverage | **94.9%** | 89.1% |
+
+`results/forecast_metrics/final_submission_2026/absolute_vs_delta.csv`.
+
+Decisions (`decision_replay.py`). Every row below is the same frozen dump
+(`results/eval_dump/v4_verify`), the same 5 seeds and the same harness; only the
+configuration or the predictor replayed differs.
+
+| Predictor replayed | Scale-up 30-90 s ahead | False scale-ups/day | Reversals | Mean replicas |
+|---|---|---|---|---|
+| Absolute forecaster, `config.yaml` (**canonical**) | **36 / 36** | **0** | **0** | **2.67** |
+| Absolute forecaster, `adaptive_floor_lower: 15`, reactive floor ON | 24 / 36 | 0.80 | 1 | 6.16 |
+| Absolute forecaster, `adaptive_floor_lower: 15`, reactive floor OFF | 29 / 36 | 0 | 0 | 5.73 |
+| Deployed delta-calibrated path, `config.yaml` | 32.2 / 36 | 4.3 | 1 | 2.19 |
+
+Artifacts: `results/decision_replay/final_submission_2026/v4_verify/summary.csv`
+and `results/decision_replay/final_submission_2026_delta/v4_verify_delta/summary.csv`.
+
+The 36/36 is **not** a disagreement between two harnesses. The earlier 24/36 and
+29/36 were both produced with `adaptive_floor_lower: 15`, a value introduced on
+2026-11-24 without a validation run: it stops most scale-downs, the fleet climbs
+to `max_containers`, and 7 spikes then have no capacity to add. With the
+validated 30 the replay reproduces the tuning harness's
+`results/tuning/v4/chosen_test.csv` (36/36, 0, 0, 2.668) to four significant
+figures. See `docs/FINAL_SUBMISSION_REPAIR_REPORT.md` §E.
 
 ## Data no model was trained on (`results/unseen/`)
 
@@ -73,12 +98,44 @@ on slow ramps the engine scales earlier, so read `capacity_up_before_onset`.
 
 ## Reproduce
 
+The dump is the missing first step in older instructions: `results/eval_dump/`
+is git-ignored, so nothing below can run on a fresh clone until step 1 has
+produced it. Nothing here retrains, and no step overwrites committed evidence.
+
 ```powershell
-python model/train_variants.py --variants hx3_drop10 --data data/collected/metrics.csv data/collected/metrics_varied.csv --out-dir model/saved/variants_both
-python model/eval_dump.py --bundle model/saved/proximascale_v4 --tag v4
-python model/tune_decisions.py --bundle model/saved/proximascale_v4 --test-dump results/eval_dump/v4 --out results/tuning/v4
-python model/eval_dump.py --bundle model/saved/proximascale_v4 --tag v4_tuned
-python model/forecast_metrics.py --dump results/eval_dump/v4_tuned --out-dir results/forecast_metrics
-python model/decision_replay.py --dump results/eval_dump/v4_tuned --out-dir results/d1_replay
-python model/unseen_eval.py
+# 1. Per-window predictions for the whole test split (~6 min). --tag names a
+#    folder; reuse "v4_verify" only if you intend to regenerate that evidence.
+python model/eval_dump.py --bundle model/saved/proximascale_v4 --tag v4_verify
+
+# 2. Forecasting metrics: Table II, coverage, lead time (absolute forecaster).
+python model/forecast_metrics.py --dump results/eval_dump/v4_verify --out-dir results/forecast_metrics/v4_verify
+
+# 3. Decision replay on the committed configuration.
+python model/decision_replay.py --dump results/eval_dump/v4_verify --config config.yaml --out-dir results/decision_replay/final_submission_2026
+
+# 4. The deployed (delta-calibrated) path: re-anchors the same dump on the
+#    measured CPU, writes a derived dump, and scores both side by side.
+python model/delta_calibrated_eval.py --dump results/eval_dump/v4_verify --out-dump results/eval_dump/v4_verify_delta --out-dir results/forecast_metrics/final_submission_2026
+python model/decision_replay.py --dump results/eval_dump/v4_verify_delta --config config.yaml --out-dir results/decision_replay/final_submission_2026_delta
 ```
+
+### Scripts that must NOT be run to reproduce this
+
+Each of these overwrites committed research evidence or model artifacts:
+
+| Command | What it destroys |
+|---|---|
+| `python model/preprocessing.py` | `model/saved/scaler.pkl` |
+| `python model/prophet_model.py` | `proximascale_prophet.pkl` — invalidates every result on this page |
+| `python model/train.py` | `proximascale_lstm.h5`, `scaler.pkl`, `scaler_residual.pkl` |
+| `python model/train_variants.py` | `model/saved/variants*/` |
+| `python model/tune_decisions.py --out results/tuning/v4` | the committed tuning evidence |
+| `python model/unseen_eval.py` | `results/unseen/` |
+| `python model/cf_ablation.py` | `results/forecast_metrics/cf_ablation.csv` |
+| `python dashboard/results_charts.py` | `dashboard/results/*.png` |
+| `python main.py`, `python -m monitoring.collector` | real containers, `logs/events.csv`, the live CSVs |
+
+Not the recommended path either: `model/evaluate.py` crashes on a Windows cp1252
+console and loops over 17,988 windows in Python (hours), and
+`model/evaluate_v4_batched.py` runs at ~1 window/s (~5 h for the full split).
+`eval_dump.py` + `forecast_metrics.py` take about 6 minutes together.

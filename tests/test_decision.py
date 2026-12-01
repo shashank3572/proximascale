@@ -151,12 +151,42 @@ def test_anomaly_bypasses_cooldown_then_starts_fresh_cooldown(engine):
     assert r2 == "hold"
     assert engine.last_reason == "cooldown"
 
-    # Step 3 — anomaly ignores cooldown, fires scale_up, re-arms the clock
+    # Step 3 — anomaly does NOT bypass the minimum scale-up spacing.
+    # config.yaml declares anomaly_min_interval_seconds (audit B4) and the
+    # spacing is measured from the last successful scale_up of ANY reason, so
+    # the cpu_high scale-up in step 1 still holds this one back.
+    r3 = engine.evaluate(predicted_cpu=10.0, upper_bound=None, anomaly_flag=True)
+    assert r3 == "hold"
+    assert engine.last_reason == "anomaly_interval"
+
+    # Step 4 — still inside the cooldown armed by step 1
+    r4 = engine.evaluate(predicted_cpu=90.0, upper_bound=None, anomaly_flag=False)
+    assert r4 == "hold"
+    assert engine.last_reason == "cooldown"
+
+
+def test_anomaly_bypasses_cooldown_when_the_interval_is_disabled(engine):
+    """The pre-B4 behaviour, preserved where the operator opts out.
+
+    With anomaly_min_interval_seconds unset/0 the anomaly branch bypasses the
+    cooldown exactly as before. tests/test_anomaly_interval.py covers the full
+    spacing matrix; this keeps the original cooldown-bypass sequence pinned.
+    """
+    engine.cfg["anomaly_min_interval_seconds"] = 0
+
+    r1 = engine.evaluate(predicted_cpu=90.0, upper_bound=None, anomaly_flag=False)
+    assert r1 == "scale_up"
+    assert engine.last_reason == "cpu_high"
+
+    r2 = engine.evaluate(predicted_cpu=90.0, upper_bound=None, anomaly_flag=False)
+    assert r2 == "hold"
+    assert engine.last_reason == "cooldown"
+
+    # Anomaly ignores the cooldown, fires scale_up, re-arms the clock
     r3 = engine.evaluate(predicted_cpu=10.0, upper_bound=None, anomaly_flag=True)
     assert r3 == "scale_up"
     assert engine.last_reason == "anomaly"
 
-    # Step 4 — must be cooling down again from step 3
     r4 = engine.evaluate(predicted_cpu=90.0, upper_bound=None, anomaly_flag=False)
     assert r4 == "hold"
     assert engine.last_reason == "cooldown"

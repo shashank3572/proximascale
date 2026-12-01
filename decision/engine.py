@@ -1,10 +1,21 @@
 # decision/engine.py
+import math
 import time
 from decision.hysteresis import Hysteresis
 from decision.adaptive_threshold import AdaptiveThreshold
 from decision.scaling_log import log_scaling_event
 import logging
 logger = logging.getLogger(__name__)
+
+def _finite(value) -> bool:
+    """True for a real, finite number (bools and None are not readings)."""
+    if value is None or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError):
+        return False
+
 
 class DecisionEngine:
     def __init__(self, config=None, actuator=None, config_path=None):
@@ -101,6 +112,10 @@ class DecisionEngine:
             Why a non-scaling decision was made is exposed via `self.last_reason`,
             one of:
         "in_band"       — CPU inside the adaptive band
+        "invalid_forecast" — predicted_cpu missing or not finite (NaN/inf):
+                          never acted on, the band is not updated
+        "scale_down_guard_no_reading" — scale-down requested, a guard is set,
+                          and current_cpu was passed but is not a number
         "scale_down_guard" — the forecast says scale down, but the CURRENT
                           reading is still above scale_down_max_current_cpu
                           (only when current_cpu is passed and the key is set)
@@ -132,6 +147,28 @@ class DecisionEngine:
           6. in_band                — nothing to do
          """
         self.last_reason = "in_band"
+
+        # Recovery fix R2: a missing or non-finite forecast is never acted on.
+        # It used to reach the comparisons below: NaN compares False with
+        # everything (silent hold), +inf scaled up, -inf scaled down, and None
+        # raised TypeError inside the control loop. The adaptive band is not
+        # updated with it either.
+        if not _finite(predicted_cpu):
+            self.last_reason = "invalid_forecast"
+            self.last_thresholds = {
+                "upper": None, "lower": None, "anomaly_flag": bool(anomaly_flag),
+                "current_cpu": float(current_cpu) if _finite(current_cpu) else None,
+                "upper_bound": None, "predicted_cpu": None,
+            }
+            return "hold"
+        predicted_cpu = float(predicted_cpu)
+        if upper_bound is not None and not _finite(upper_bound):
+            upper_bound = None                      # an unusable bound is ignored
+        # A reading that was passed but is not a number (NaN/inf) means the
+        # current load is UNKNOWN: scaling down is then refused below.
+        reading_invalid = current_cpu is not None and not _finite(current_cpu)
+        if reading_invalid:
+            current_cpu = None
 
         self.thresholds.update(predicted_cpu)
         upper_thresh, lower_thresh = self.thresholds.get_thresholds()
@@ -206,6 +243,9 @@ class DecisionEngine:
             if guard is not None and current_cpu is not None and current_cpu > guard:
                 self.last_reason = "scale_down_guard"
                 return "hold"
+            if guard is not None and reading_invalid:
+                self.last_reason = "scale_down_guard_no_reading"
+                return "hold"
             return self._do(
                 "scale_down",
                 predicted_cpu,
@@ -240,10 +280,17 @@ class DecisionEngine:
             return "hold"
 
         if not ok:
-        # Capacity guard tripped inside the actuator
-            self.last_reason = (
-                "max_reached" if action == "scale_up" else "min_reached"
-            )
+            # Recovery fix R3: a Docker failure that the actuator reports by
+            # returning False (create/remove failed, last_error set) is an
+            # error, not the capacity guard. Only a False WITHOUT an error is
+            # max_reached / min_reached.
+            error = getattr(self.actuator, "last_error", None)
+            if isinstance(error, str) and error:      # a real message, not a mock attribute
+                self.last_reason = f"{reason}_error"
+            else:
+                self.last_reason = (
+                    "max_reached" if action == "scale_up" else "min_reached"
+                )
             return "hold"
 
     # -------- success path only --------

@@ -69,7 +69,7 @@ EVENT_COLUMNS = [
     "timestamp", "actual_cpu", "predicted_cpu", "upper_bound",
     "upper_threshold", "lower_threshold", "anomaly_flag",
     "signal", "replicas", "request_rate", "forecast_mode",
-    "shap_cpu", "shap_memory", "shap_request", "reason",
+    "shap_cpu", "shap_memory", "shap_request", "shap_prophet", "reason",
 ]
 
 # Defaults for a column that an older log or a partial row does not carry.
@@ -191,12 +191,110 @@ def _migrate_events_file(path: str) -> None:
                 f"{len(EVENT_COLUMNS)} ({len(old_rows)} rows kept).")
 
 
-def _replica_count(engine) -> int:
-    """Current worker count, or 0 if the actuator is unavailable."""
+def _replica_count(engine):
+    """Current worker-container count, or None when it cannot be read.
+
+    Recovery fix R3: this used to return 0 when Docker was unreachable, so the
+    event log (and the dashboard) showed "0 replicas" for "unknown". None is
+    written as an empty cell, which the dashboard shows as "?". Workers are a
+    resource pool and do not serve traffic (actuator/docker_scaler.py)."""
     try:
+        if engine.actuator is None:
+            return None
         return int(engine.actuator.replica_count())
     except Exception:
-        return 0
+        return None
+
+
+def _current_session(records, max_gap_seconds: float):
+    """Recovery fix R4: the newest contiguous run of records.
+
+    metrics_live.csv keeps every earlier session (the collector appends), so
+    the newest 30 rows can straddle a restart: 29 rows from yesterday + 1 from
+    now. Those windows mix two unrelated sessions (and a time jump the model
+    never saw in training). The window is cut at the newest gap between
+    consecutive timestamps longer than max_gap_seconds; unparseable
+    timestamps also cut it."""
+    if not records:
+        return records
+    start = 0
+    previous = None
+    for i, record in enumerate(records):
+        try:
+            ts = datetime.fromisoformat(str(record.timestamp))
+        except (TypeError, ValueError, AttributeError):
+            start, previous = i + 1, None
+            continue
+        if previous is not None and (ts - previous).total_seconds() > max_gap_seconds:
+            start = i
+        previous = ts
+    return records[start:]
+
+
+def _session_gap_seconds(poll_interval: float) -> float:
+    """A gap between two collected rows longer than this starts a new session.
+    Based on the slower of this loop and the collector
+    (PROXIMASCALE_POLL_INTERVAL, monitoring/collector.py, default 30 s), so a
+    faster --interval cannot split every window."""
+    try:
+        collector_interval = float(os.environ.get("PROXIMASCALE_POLL_INTERVAL", 30))
+    except ValueError:
+        collector_interval = 30.0
+    return STALE_AFTER_POLLS * max(float(poll_interval), collector_interval)
+
+
+def archive_events_file(path: str = None) -> str:
+    """Recovery fix R4: move the previous run's logs/events.csv aside (never
+    deleted) so the dashboard cannot show an earlier run's decisions as the
+    current one. Returns the archive path, or "" if there was nothing to move."""
+    path = path or EVENTS_PATH
+    try:
+        if not os.path.exists(path) or os.path.getsize(path) == 0:
+            return ""
+        archive_dir = os.path.join(os.path.dirname(path), "archive")
+        os.makedirs(archive_dir, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        target = os.path.join(archive_dir, f"events_{stamp}.csv")
+        n = 1
+        while os.path.exists(target):
+            target = os.path.join(archive_dir, f"events_{stamp}_{n}.csv")
+            n += 1
+        os.replace(path, target)
+        return target
+    except OSError as e:
+        logger.warning(f"Could not archive the previous event log: {e}")
+        return ""
+
+
+def check_docker(engine) -> str:
+    """Recovery fix R3: '' if the Docker daemon answers, else the reason.
+    The real loop used to start without this check (it was removed in
+    6aab136d), so with Docker down every scale decision quietly became
+    hold(<reason>_error).
+
+    Recovery fix R10: the worker image must be usable too (local, or pullable).
+    A missing image used to surface only at the first scale-up, mid-run: in
+    the 2026-11-25 rehearsal every scale-up failed with 404 "pull access
+    denied" because the image had been built without its second tag."""
+    actuator = getattr(engine, "actuator", None)
+    if actuator is None:
+        return "no Docker actuator could be constructed (docker SDK missing?)"
+    try:
+        actuator.client.ping()
+    except Exception as e:                      # DockerException, connection errors
+        return f"{type(e).__name__}: {e}"
+    image = getattr(actuator, "image", None)
+    if isinstance(image, str) and image:
+        try:
+            actuator.client.images.get(image)
+        except Exception:                       # ImageNotFound (or an API error)
+            try:
+                actuator.client.images.pull(image)
+            except Exception as e:
+                return (f"worker image {image!r} is not available locally and could not be "
+                        f"pulled ({type(e).__name__}). Build it with: docker build -f "
+                        f"app/Dockerfile -t proximascale-app -t {image} .")
+    return ""
 
 
 def _is_stale(record, max_age_seconds: float) -> bool:
@@ -336,7 +434,7 @@ def run_real_loop(engine, poll_interval: int = 30):
     while True:
         # HISTORY_SIZE (30) readings feed the v2 model; from WINDOW_SIZE (10)
         # up, predict_load() serves the original 10-reading model meanwhile.
-        records = read_last_n(HISTORY_SIZE)
+        records = _current_session(read_last_n(HISTORY_SIZE), _session_gap_seconds(poll_interval))
 
         if len(records) < WINDOW_SIZE:
             needed = WINDOW_SIZE - len(records)
@@ -403,10 +501,18 @@ def run_real_loop(engine, poll_interval: int = 30):
                 logger.info(
                     "SHAP: " + ", ".join(f"{k} {v:.1f}%" for k, v in attribution.items())
                 )
+                # Audit B2: the v4 bundle explains FIVE channels. Logging only
+                # CPU/Memory/Request left the two Prophet channels out, so the
+                # logged percentages summed to ~73 % and looked broken. They are
+                # logged as their own aggregated column (not rescaled to 100 %):
+                # the percentages are a decomposition of the model output, not
+                # shares that must total 100.
                 shap_row = {
                     "shap_cpu": attribution.get("CPU%", 0.0),
                     "shap_memory": attribution.get("Memory%", 0.0),
                     "shap_request": attribution.get("Request Rate", 0.0),
+                    "shap_prophet": (attribution.get("Prophet (now)", 0.0)
+                                     + attribution.get("Prophet (+90 s)", 0.0)),
                 }
 
         log_event({
@@ -488,6 +594,12 @@ if __name__ == "__main__":
              "config.yaml needs ~15 min of idle time to show one. Never use "
              "config_demo.yaml when generating numbers for the report.",
     )
+    parser.add_argument(
+        "--dry-run", action="store_true",
+        help="Real loop WITHOUT a Docker actuator: forecasts and decisions are "
+             "computed and logged, nothing is scaled (reasons end in "
+             "'_no_actuator'). Use when Docker is not running.",
+    )
     args = parser.parse_args()
     os.environ["PROXIMASCALE_CONFIG_PATH"] = args.config
 
@@ -501,6 +613,23 @@ if __name__ == "__main__":
     else:
         from decision.engine import DecisionEngine
         engine = DecisionEngine(config_path=args.config)
+        if args.dry_run:
+            engine.actuator = None
+            logger.warning("DRY RUN: no actuator -- decisions are logged, nothing is scaled.")
+        else:
+            problem = check_docker(engine)
+            if problem:
+                logger.error(f"Docker check failed: {problem}. Start Docker Desktop, build "
+                             "the image and start the proximascale-app container, or run "
+                             "with --dry-run to log decisions without scaling.")
+                sys.exit(2)
+            mode = engine.actuator.describe_mode() if hasattr(engine.actuator, "describe_mode") else {}
+            logger.info(f"Docker reachable. Actuator mode: {mode.get('mode', '?')} "
+                        f"(load balancer: {mode.get('has_load_balancer', '?')}) -- worker "
+                        "containers are a resource pool and do not receive traffic.")
+        archived = archive_events_file()
+        if archived:
+            logger.info(f"Previous event log archived to {archived}")
         try:
             run_real_loop(engine, poll_interval=args.interval)
         except KeyboardInterrupt:

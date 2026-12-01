@@ -1,48 +1,79 @@
 # model/saved/ — artifact provenance
 
-Current residual-stacking artifacts (committed in `2da9d70e`, 2026-09-19,
-"switch to residual-stacking hybrid, retrain on 31-day dataset"; trained on
-`data/collected/metrics.csv`, the synthetic 90,000-row dataset):
+Everything in this folder is committed research evidence. Nothing here should be
+regenerated casually: `model/preprocessing.py`, `model/prophet_model.py`,
+`model/train.py` and `model/train_variants.py` all overwrite files listed below
+when run as scripts.
 
-| File | Role |
+## What is actually present
+
+```
+model/saved/
+├── proximascale_prophet.pkl        Prophet base model (needs pyarrow to unpickle)
+├── proximascale_lstm.h5            LSTM that predicts the Prophet residual
+├── scaler.pkl                      feature scaler (cpu, memory, request_rate)
+├── scaler_residual.pkl             residual scaler
+├── proximascale_lstm_univariate.h5 cached baseline for the "Univariate LSTM" row
+├── scaler_univariate.pkl           its scaler
+├── proximascale_v4/                THE SERVED BUNDLE (see below)
+└── README.md
+```
+
+That is the complete list. There is no `proximascale_v2/`, no
+`proximascale_v3/`, no `variants/`, `variants_varied/` or `variants_both/`
+folder, and no `proximascale_lstm.keras`. Earlier versions of this file
+documented those paths; they do not exist in this repository. Consequences:
+
+* `PROXIMASCALE_MODEL=v2` or `=v3` now raises `FileNotFoundError` with an
+  explanation, instead of silently serving the 10-reading model
+  (`model/predict.py::resolve_bundle_dir`).
+* `PROXIMASCALE_MODEL=legacy`, or leaving it unset during the first 10-29
+  readings after a cold start, serves `proximascale_lstm.h5` + `scaler.pkl` +
+  `scaler_residual.pkl`.
+
+## The served bundle: `proximascale_v4/`
+
+`hx3_drop10`, copied from the model search's `variants_both/hx3_drop10`
+(which is why `info.json` records `data: [metrics.csv, metrics_varied.csv]`).
+
+| Field | Value |
 |---|---|
-| `proximascale_prophet.pkl` | Prophet base model (needs `pyarrow` to unpickle) |
-| `proximascale_lstm.h5` | LSTM that predicts the Prophet residual (`MODEL_PATH` in `model/lstm_model.py`) |
-| `scaler.pkl` | feature scaler (cpu, memory, request rate) |
-| `scaler_residual.pkl` | residual scaler |
+| `config.json` `variant` | `hx3_drop10` |
+| Input window | **30 readings** (15 min at 30 s) |
+| Forecast horizon | 3 steps = **90 s** |
+| Inputs, in order | `cpu_percent`, `memory_percent`, `request_rate`, `yhat`, `yhat_f3` (**5 channels**) |
+| Target | residual = CPU − Prophet `yhat` |
+| Counterfactual correction | `correct: true` |
+| Members | `seed0/`, `seed1/`, `seed2/` — 3 independent LSTMs |
+| MC Dropout passes | 10 per member, **30 pooled** (`default_passes: 30`) |
+| Architecture | `LSTM(64, return_sequences=True) → Dropout(0.1) → LSTM(32) → Dropout(0.1) → Dense(3)`, 30,435 parameters |
+| Upper bound | binned conformal, level 0.95, σ-edges `[0.2219, 0.2563, 0.2947, 0.3602]`, margins q ≈ `[5.55, 5.22, 5.19, 4.98, 5.38]` CPU points, fit on validation rows 64800–71999 |
+| Fitted ranges (feature scaler) | CPU `[5.0, 97.0]`, memory `[22.0, 81.99]`, requests `[0, 1446]`, yhat `[10.758, 62.915]`, yhat_f3 `[10.758, 62.915]` |
+| Target scaler range | `[-16.981, 83.036]` |
 
-They were produced with the versions pinned in `requirements.txt`
-(scikit-learn 1.8.0, pandas 3, Keras 3). Other versions may fail to load them.
-Regenerate with `python model/prophet_model.py` then `python model/train.py`
-(this overwrites the files above).
+Each member folder holds `lstm.h5`, `feature_scaler.pkl`, `target_scaler.pkl`
+and `info.json` (window, dropout, parameter count, best epoch, training data).
+`StackedForecaster.__init__` rejects any member whose input shape is not
+`(30, 5)`, so a mismatched bundle fails at load rather than at prediction.
 
-Other files:
+## Versions
 
-- `proximascale_lstm_univariate.h5`, `scaler_univariate.pkl` — cached baseline
-  used by `model/evaluate.py` for the "Univariate LSTM" comparison row.
-- `proximascale_lstm.keras` — **stale**. Pre-residual-stacking model from
-  2026-09-14, saved with an older Keras (fails to load: `batch_input_shape` /
-  `time_major`). Nothing references it. Safe to delete; kept until the team
-  decides.
-- `evaluation_chart_DUMMY_DATA_semester1.png` — Semester-1 chart from
-  `data/generate_dummy_data.py` synthetic data. **Not a result**; do not cite.
-  `model/evaluate.py` prints a table and does not generate a chart.
+These artifacts are loaded with the environment pinned in `requirements.txt`:
+**Python 3.12.10, TensorFlow 2.16.1, NumPy 1.26.4 (deliberately < 2),
+scikit-learn 1.4.2, pandas 2.2.2, Prophet 1.3.0**.
 
-## Stacked bundles (evaluation model search, 2026-11-21)
+Loading the legacy `scaler.pkl` / `scaler_residual.pkl` emits
+`InconsistentVersionWarning` because they were pickled under a newer
+scikit-learn. That warning is expected and harmless; the values are unchanged.
+Earlier versions of this file claimed the artifacts were built with
+scikit-learn 1.8.0 / pandas 3 / Keras 3, which contradicted the pins and is not
+what the committed files load with.
 
-`model/forecaster.py` loads a bundle: `config.json` plus one folder per
-member (`lstm.h5`, `feature_scaler.pkl`, `target_scaler.pkl`, `info.json`),
-copied unchanged from `model/train_variants.py`'s output. All use the
-committed `proximascale_prophet.pkl`.
+Two compatibility shims in `model/prophet_model.py` are required for the
+committed Prophet pickle (`_stringdtype_unpickle_compat`,
+`_repair_cross_version_state`). Do not remove them because they look unusual —
+without them the pickle does not load under pandas 2.2.
 
-| Folder | What it is |
-|---|---|
-| `proximascale_v4/` | **Served.** v3's model trained on `metrics.csv` + `metrics_varied.csv` together (copied from `variants_both/`); its own calibrated bound in `config.json`. `PROXIMASCALE_MODEL=v3` serves v3. |
-| `proximascale_v3/` | Variant `hx3_drop10`: 30-reading window, inputs CPU, memory, requests + Prophet's value now and 90 s ahead, residual target, dropout 0.1, 3 seeds pooled. `config.json` holds the calibrated 95% upper bound (fit on the validation period by `model/tune_decisions.py`). |
-| `proximascale_v2/` | Previous bundle (`hx_w30_prophet`, dropout 0.2). `PROXIMASCALE_MODEL=v2` serves it. |
-| `variants/` | Every model-search run (`train_variants.py`), 3 seeds each, trained on `metrics.csv`. |
-| `variants_varied/` | `hx3_drop10` trained on `data/collected/metrics_varied.csv` (varied spike shapes). |
-| `variants_both/` | `hx3_drop10` trained on `metrics.csv` and `metrics_varied.csv` together. |
-
-The original artifacts above are still used for windows of 10-29 readings
-and by `PROXIMASCALE_MODEL=legacy`.
+On Windows, TensorFlow must be imported before scikit-learn or the process
+dies with an access violation. `tools/sitecustomize.py` enforces that order and
+must be copied into `.venv/Lib/site-packages` after any environment rebuild.

@@ -20,10 +20,13 @@ metric below has exactly one definition, and the place it is produced says so.
 
 * Source: Docker `memory_stats.usage / memory_stats.limit`.
 * Unit: percent of the container's memory limit (not of host RAM).
-* Note: with `mem_limit: 256m` this stays around 0.6-1.0 %, far below the
-  synthetic training range of ~10.8-62.9 % used by the bundled scaler. That is
-  a known distribution shift, not a bug; `model/predict.py::check_feature_ranges`
-  logs it once per process and the honest fix is retraining on live-scale data.
+* Note: with `mem_limit: 256m` this stays around 0.28-0.37 %, far below the
+  synthetic training range of **23.1-81.54 %** the 3-feature `scaler.pkl` was
+  fitted on. (The `10.758-62.915` figures sometimes quoted here are the v4
+  bundle's two **Prophet** channels, not memory.) That gap is a known
+  distribution shift, not a bug; `model/predict.py::check_feature_ranges`
+  reports every one of the five v4 channels once per process, and the honest
+  fix is retraining on live-scale data.
 
 ## Requests (`request_rate`)
 

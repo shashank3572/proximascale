@@ -41,7 +41,10 @@ timestamp,cpu_percent,memory_percent,request_rate,post_scaling
 * Header row is always present and is written by `monitoring/storage.py`.
 * One row is written per monitoring polling interval.
 * **Current Phase 2 polling interval: 30 seconds.**
-* The 10 most recent records represent a **5-minute historical window**.
+* The 30 most recent records represent a **15-minute historical window** (the
+  v4 bundle's window). The original 10-reading model, used only during the
+  first ~15 minutes after a cold start, consumes the last 10 of those records
+  (a 5-minute window).
 * `request_rate` is measured over the configured 30-second monitoring interval.
 * Rows are parsed by `monitoring/schema.py → MetricRecord.from_csv_row()`.
 
@@ -104,7 +107,8 @@ Person B — LSTM + ML
     upper_bound
         → upper prediction bound for the same
           forecast horizon
-          (MC-Dropout mean + 2σ, clamped to
+          (calibrated binned conformal bound: mean + q_b per MC-sigma
+          quintile, fit at 95% on the validation period; clamped to
           0–100%)
 
     anomaly_flag

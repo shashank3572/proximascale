@@ -27,16 +27,23 @@ cpu_lower_threshold: 30.0
 # cpu_upper_threshold: 75 silently with 60 (audit M1) — the engine logged
 # 60.0 while this file said 75.0.
 #
-# With live-calibrated predictions (model/predict.py), an idle container
-# predicts ~0-2%, so the lower bound must be reachable: the band is really
-# "scale down when the forecast falls below its own recent normal", not
-# "below 30%".
+# adaptive_floor_lower is 30 (= cpu_lower_threshold), the value the engine was
+# validated and tuned with (model/tune_decisions.py, results/tuning/v4). The
+# 2026-11-24 audit merge lowered it to 15 without a validation run; replayed on
+# the frozen test split (model/decision_replay.py) that value stops most
+# scale-downs, replicas climb to ~6 of 10, the fleet reaches max_containers and
+# only 24 of 36 spikes are anticipated (29 with the reactive floor off).
+# At 30 the replay reproduces the published tuned result: 36/36, 0 false
+# scale-ups/day, 0 reversals, 2.67 replicas
+# (results/decision_replay/final_submission_2026/).
+# Idle live forecasts (~0-2% with live calibration) are below 30, so
+# scale-down stays reachable on an idle container.
 adaptive_window: 30                   # predictions remembered (30 polls = 15 min)
 adaptive_k: 1.5                       # band half-width in std deviations
 adaptive_min_samples: 10              # below this the static thresholds apply
 adaptive_floor_upper: 60.0            # scale-up trigger never goes below this
 adaptive_ceil_upper: 90.0             # ...nor above this
-adaptive_floor_lower: 15.0            # scale-down trigger never goes below this
+adaptive_floor_lower: 30.0            # scale-down trigger never goes below this (validated value)
 adaptive_ceil_lower: 45.0             # ...nor above this
 adaptive_min_band: 10.0               # minimum separation, prevents inversion
 
@@ -52,10 +59,12 @@ use_anomaly_bypass: false             # anomaly flag no longer forces a scale-up
 use_upper_bound_risk: false           # upper bound no longer triggers scale-ups
 
 # Reactive floor: if the CURRENT reading is already above the (effective)
-# upper threshold, scale up even if the forecast lags. This makes ProximaScale
-# never slower than a purely reactive scaler; it can only add capacity, and it
-# is still gated by the cooldown.
-scale_up_on_current_cpu: true
+# upper threshold, scale up even if the forecast lags. OFF: it was evaluated on
+# the validation period and REJECTED (results/tuning/v4/chosen_test.csv:
+# validation 10 vs 14 spikes anticipated, 3.6 vs 0 false scale-ups/day; test
+# 30 vs 36, 2.9 vs 0). Its scale-ups start cooldowns that then block the
+# forecast-driven scale-up of the next spike.
+scale_up_on_current_cpu: false
 
 # Never withdraw capacity while the container is still pegged right now.
 scale_down_max_current_cpu: 75.0
@@ -66,6 +75,12 @@ scale_down_strategy: newest           # or "oldest"
 anomaly_z_threshold: 2.5              # model/anomaly.py's z-score cutoff
 anomaly_min_cpu_percent: 5.0          # absolute floor: idle jitter (0.0-0.4%)
                                       # is never a spike, whatever z says
+# Minimum spacing between ANOMALY-driven scale-ups (audit B4). The anomaly
+# branch bypasses the cooldown, so without this key it would add a container on
+# every poll of a sustained spike (the historical "3 scale-ups in 70 s" storm).
+# 180 s = the cooldown, so an anomaly can never be faster than normal hysteresis.
+# Harmless while use_anomaly_bypass is false; it must still be explicit.
+anomaly_min_interval_seconds: 180
 
 # ---- Worker container lifecycle (actuator) ----------------------------------
 restart_policy: unless-stopped        # workers come back after a reboot/crash

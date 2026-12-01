@@ -93,7 +93,8 @@ ARTIFACT_DEFAULTS = {
 # Output columns, in file order, with what each one means (also saved to meta.json).
 COLUMNS = {
     "seed": "MC Dropout seed this file was made with",
-    "window_start": "first of the 10 input rows (test-split row index)",
+    "window_start": "first input row of the window (test-split row index); the "
+                    "window length is settings.window_size", 
     "t": "last input row, i.e. 'now' (test-split row index, as in evaluate.py)",
     "target": "row being forecast, t+3, about 90 s ahead (test-split row index)",
     "row_target": "the target row's index in the full metrics.csv",
@@ -125,6 +126,13 @@ def _log(message):
     print(f"[ProximaScale] {message}", flush=True)
 
 
+def _bundle_window(bundle):
+    """The input window a run actually uses: the bundle's own, else WINDOW_SIZE."""
+    if not bundle:
+        return WINDOW_SIZE
+    return int(json.loads((Path(bundle) / "config.json").read_text(encoding="utf-8"))["window"])
+
+
 # ============================================================================
 # predict_load(), batched across windows
 # ============================================================================
@@ -138,6 +146,18 @@ def build_windows(test_df, indices, counterfactual=True):
             for row in window:
                 row["post_scaling"] = False
     return windows
+
+
+def bundle_history_frame(full_df, counterfactual=True):
+    """The frame a --bundle run reads its LSTM history from
+    (StackedForecaster.history_inputs). Recovery fix R9: --no-counterfactual
+    used to clear the flags only in build_windows()' window dicts, which the
+    bundle path never reads, so a bundle "cf_off" dump was the correction-on
+    dump while meta.json said counterfactual_at_inference: false. With
+    counterfactual=False every post_scaling flag is cleared here as well."""
+    if counterfactual:
+        return full_df
+    return full_df.assign(post_scaling=False)
 
 
 def anomaly_settings():
@@ -413,7 +433,8 @@ def main(argv=None):
         from forecaster import StackedForecaster
         _log(f"v2 inputs from {_display_path(args.bundle)} (history read from metrics.csv)...")
         probe = StackedForecaster(args.bundle, prophet_model)
-        X_v2, prophet_v2 = probe.history_inputs(full_df, split_idx + t)
+        X_v2, prophet_v2 = probe.history_inputs(
+            bundle_history_frame(full_df, counterfactual=not args.no_counterfactual), split_idx + t)
         if not args.no_counterfactual and not probe.correct:
             raise ValueError("bundle config has correct=false")
         diff = float(np.max(np.abs(prophet_v2 - prophet_fc)))
@@ -473,7 +494,10 @@ def main(argv=None):
             "anomaly_min_cpu_percent": anomaly_min_cpu,
             "table_ii_scale_threshold": ev.SCALE_THRESHOLD,
             "train_frac": ev.TRAIN_FRAC,
-            "window_size": WINDOW_SIZE,
+            # B9: the geometry the dump was ACTUALLY produced with. A --bundle
+            # run reads the bundle's own window (30 for v4) from metrics.csv, so
+            # reporting WINDOW_SIZE (10) there mislabelled every v4 dump.
+            "window_size": _bundle_window(args.bundle),
             "horizon": HORIZON,
             "sampling_interval_seconds": SAMPLING_INTERVAL_SECONDS,
             "windows": len(windows),

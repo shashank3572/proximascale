@@ -25,11 +25,38 @@ OUT_DIR = os.path.join(ROOT, "dashboard", "results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
+# Recovery fix R8: exp2-exp4 CSVs in results/ are the SAMPLE files committed
+# with this script on 2026-09-14 ("Add results charts and sample experiment
+# CSVs", 99902338). They were never measured. While a file still has the
+# sample's exact content (SHA-256 below), its chart is stamped as sample data
+# so it cannot be shown as a result. Replacing the CSV with measured data
+# removes the stamp automatically.
+SAMPLE_SHA256 = {
+    "exp2_lead_time.csv": "26dee67d0816496cc13cdef8b87f61dc06182e012a627c510ab5356a03d92bb0",
+    "exp3_latency.csv": "0f7a7cac289d59691eda0e32f532a533be86120dc1b201c044cc2832d883a013",
+    "exp4_oscillation.csv": "be8f6c9b03a9ed86a53c8cd1622f33c20e7659456290e8821655c333f5b3ae53",
+}
+_SAMPLE_LOADED = set()
+
+
+def is_sample(name: str) -> bool:
+    """True if results/<name> is byte-identical to the committed sample file."""
+    import hashlib
+    path = os.path.join(RESULTS_DIR, name)
+    if name not in SAMPLE_SHA256 or not os.path.exists(path):
+        return False
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest() == SAMPLE_SHA256[name]
+
+
 def _load(name: str) -> pd.DataFrame:
     path = os.path.join(RESULTS_DIR, name)
     if not os.path.exists(path):
         print(f"[skip] {name} not found at {path}")
         return pd.DataFrame()
+    if is_sample(name):
+        _SAMPLE_LOADED.add(name)
+        print(f"[warn] {name} is the committed SAMPLE file (not measured); its chart is stamped")
     return pd.read_csv(path)
 
 
@@ -48,6 +75,13 @@ def _finish(ax, fig, out_path: str) -> None:
             labels=[f"{v:g}" for v in container.datavalues],
             padding=2, fontsize=8,
         )
+    source = {"exp2": "exp2_lead_time.csv", "exp3": "exp3_latency.csv",
+              "exp4": "exp4_oscillation.csv"}.get(os.path.basename(out_path)[:4])
+    if source in _SAMPLE_LOADED:
+        fig.text(0.5, 0.5, "SAMPLE DATA - NOT MEASURED", ha="center", va="center",
+                 rotation=25, fontsize=22, color="#c62828", alpha=0.35, weight="bold")
+        ax.set_title(ax.get_title() + " (illustrative sample CSV, not an experiment result)",
+                     fontsize=9, color="#c62828")
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)

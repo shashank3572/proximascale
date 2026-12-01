@@ -1,3 +1,27 @@
+> **SUPERSEDED — read `docs/FINAL_SUBMISSION_REPAIR_REPORT.md` first (2026-12-01).**
+>
+> This document predates the final submission repair. Where it conflicts with
+> that report, the report wins. In particular:
+>
+> * **RMSE 5.09 / MAE 3.06 / lead 57.5 s / 96 oscillations** describe the
+>   original 10-reading model, and the 5.09 was **early-stopped on the test
+>   split**. The nearest fair re-run gives 5.13 / 3.09 / 56.83 s. The served v4
+>   bundle's *absolute* forecaster gives 4.347 / 2.679 / 58.17 s; the
+>   **delta-calibrated predictor that is actually deployed** gives 5.56 / 3.68 /
+>   **2.5 s**. The figure 98 oscillations is not supported by any committed
+>   artifact.
+> * The served path is a **30-reading, five-channel** window with a 90 s
+>   horizon, three LSTM members and 30 pooled MC Dropout passes — not a
+>   10-reading, three-feature model. The 10-reading model is cold-start only.
+> * The live 2026-11-29 run **reacted at the first saturated observation**
+>   (lead time 0 s); it did not anticipate that spike.
+> * Worker containers are a resource pool. **No load balancer exists**, so they
+>   receive no application traffic, and no throughput or latency improvement
+>   claim is valid.
+> * `proximascale_v2/` and `proximascale_v3/` do not exist in this repository.
+> * Decision replay: **36/36** is reproducible, but only with
+>   `adaptive_floor_lower: 30` (see the report, section E).
+
 # ProximaScale — Progress Report
 
 ## Overview

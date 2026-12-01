@@ -50,16 +50,34 @@ Interfaces:
 `predict_load()` serves the stacked bundle in `model/saved/proximascale_v4/`
 (`model/forecaster.py`) whenever it is given at least 30 readings, and the
 original 10-reading model (`proximascale_lstm.h5`) for 10-29 readings (the
-first 15 minutes after a cold start). v4 is trained on the original data plus
-data with varied spike shapes. `PROXIMASCALE_MODEL=v3` / `=v2` serve earlier
-bundles and `PROXIMASCALE_MODEL=legacy` the original model only.
+first 15 minutes after a cold start). v4 is `hx3_drop10`: a **30-reading**
+window, **five** input channels (CPU, memory, request rate, and Prophet's value
+now and 90 s ahead), three LSTM members, 30 pooled MC Dropout passes, Prophet
+residual stacking and a binned conformal 95% upper bound. It is trained on the
+original data plus data with varied spike shapes.
 
-On the test split: RMSE 4.35 (original model 5.09), lead time 58 s, no
-forecast false alarms; with the tuned engine 36/36 spikes get a scale-up
-30-90 s ahead, with no false scale-ups and 2.7 replicas on average (original
-live config: 20/36, 44 false scale-ups a day, 5.9 replicas). All synthetic data.
-How the bundle was chosen, and every result behind it, is in
-`docs/model_evaluation.md`.
+`model/saved/proximascale_v4/` is the only bundle in this repository.
+`proximascale_v2/` and `proximascale_v3/` are **not** present, so
+`PROXIMASCALE_MODEL=v2` or `=v3` fails with an explicit error instead of
+silently serving a different model. `PROXIMASCALE_MODEL=legacy` serves the
+original 10-reading model only.
+
+### Results (all synthetic data; three families, never interchangeable)
+
+| Evaluation | Result | Artifact |
+|---|---|---|
+| Original 10-reading hybrid (as published) | RMSE 5.09, MAE 3.06, lead 57.5 s | early-stopped on the test split; the nearest fair re-run gives 5.13 / 3.09 / 56.8 s |
+| v4 **absolute** forecaster (what Table II scores) | RMSE 4.35, MAE 2.68, lead 58.2 s, 95% coverage 94.9% | `results/validation_2026-11-25/forecast_metrics_v4/v4_verify/table_ii.csv` |
+| v4 **delta-calibrated**, i.e. as deployed | RMSE 5.56, MAE 3.68, lead **2.5 s**, coverage 89.1% | `results/forecast_metrics/final_submission_2026/absolute_vs_delta.csv` |
+| Decision replay, absolute forecaster, `config.yaml` | **36/36** spikes anticipated 30-90 s ahead, 0 false scale-ups/day, 0 reversals, 2.67 replicas | `results/decision_replay/final_submission_2026/v4_verify/summary.csv` |
+| Decision replay, deployed delta-calibrated path | 32.2/36 anticipated, 4.3 false scale-ups/day, 2.19 replicas | `results/decision_replay/final_submission_2026_delta/v4_verify_delta/summary.csv` |
+
+**The 58.2 s lead time is a property of the absolute forecaster.** The
+predictor the live loop actually serves is re-anchored on the measured CPU
+(`model/predict.py::_apply_live_calibration`); on the same test split that
+path has almost no lead time, so a live scale-up is threshold-triggered, not
+anticipatory. Quote the row that matches the claim you are making. How the
+bundle was chosen, and every result behind it, is in `docs/model_evaluation.md`.
 
 The decision engine has three switches (`config.yaml`), each chosen on the
 validation period by `model/tune_decisions.py`: `use_anomaly_bypass: false`,
