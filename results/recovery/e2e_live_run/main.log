@@ -1,0 +1,95 @@
+2026-11-25 21:04:42,522 [INFO] \U0001f680 ProximaScale starting...
+2026-11-25 21:04:42,522 [WARNING] Using non-default config: config_demo.yaml (demo settings, not for report numbers)
+2026-11-25 21:04:42,796 [INFO] Docker reachable. Actuator mode: pool (load balancer: False) -- worker containers are a resource pool and do not receive traffic.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795620883.236613   20228 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795620884.866540   20228 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-25 21:04:46,763 [INFO] Real loop starting. Poll interval: 30s
+2026-11-25 21:04:46,763 [WARNING] Only 0 records in CSV — need 10. ~10 more samples (~300s) from collector...
+2026-11-25 21:05:16,765 [WARNING] Only 1 records in CSV — need 10. ~9 more samples (~270s) from collector...
+2026-11-25 21:05:46,779 [WARNING] Only 2 records in CSV — need 10. ~8 more samples (~240s) from collector...
+2026-11-25 21:06:16,794 [WARNING] Only 3 records in CSV — need 10. ~7 more samples (~210s) from collector...
+2026-11-25 21:06:46,811 [WARNING] Only 4 records in CSV — need 10. ~6 more samples (~180s) from collector...
+2026-11-25 21:07:16,812 [WARNING] Only 5 records in CSV — need 10. ~5 more samples (~150s) from collector...
+2026-11-25 21:07:46,813 [WARNING] Only 6 records in CSV — need 10. ~4 more samples (~120s) from collector...
+2026-11-25 21:08:16,815 [WARNING] Only 7 records in CSV — need 10. ~3 more samples (~90s) from collector...
+2026-11-25 21:08:46,815 [WARNING] Only 8 records in CSV — need 10. ~2 more samples (~60s) from collector...
+2026-11-25 21:09:16,816 [WARNING] Only 9 records in CSV — need 10. ~1 more samples (~30s) from collector...
+2026-11-25 21:09:46,818 [INFO] Cold start: 10/30 readings (legacy 10-reading model until 30); ~20 more samples (~600s) to v4 bundle.
+[ProximaScale] LSTM model loaded from D:\proximascale\model\saved\proximascale_lstm.h5
+D:\proximascale\venv\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.4.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[ProximaScale] Feature scaler loaded
+[ProximaScale] Residual scaler loaded
+[ProximaScale] Prophet model loaded
+2026-11-25 21:09:48,124 [WARNING] feature 'cpu_percent' live range [0.01, 0.02] is outside the training range [5.00, 93.53]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+[ProximaScale] WARNING: feature 'cpu_percent' live range [0.01, 0.02] is outside the training range [5.00, 93.53]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+2026-11-25 21:09:48,124 [WARNING] feature 'memory_percent' live range [0.29, 0.29] is outside the training range [23.10, 81.54]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+[ProximaScale] WARNING: feature 'memory_percent' live range [0.29, 0.29] is outside the training range [23.10, 81.54]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+2026-11-25 21:09:48,124 [WARNING] feature 'request_rate' live range [0.00, 0.00] is outside the training range [12.50, 1446.00]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+[ProximaScale] WARNING: feature 'request_rate' live range [0.00, 0.00] is outside the training range [12.50, 1446.00]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+2026-11-25 21:09:48,137 [INFO] pred 0.0 | ub 0.6 | actual 0.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:10:18,145 [INFO] Cold start: 11/30 readings (legacy 10-reading model until 30); ~19 more samples (~570s) to v4 bundle.
+2026-11-25 21:10:19,288 [INFO] pred 0.0 | ub 0.6 | actual 0.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:10:49,303 [INFO] Cold start: 12/30 readings (legacy 10-reading model until 30); ~18 more samples (~540s) to v4 bundle.
+2026-11-25 21:10:50,447 [INFO] pred 0.0 | ub 0.8 | actual 0.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:11:20,476 [INFO] Cold start: 14/30 readings (legacy 10-reading model until 30); ~16 more samples (~480s) to v4 bundle.
+2026-11-25 21:11:21,607 [INFO] pred 0.0 | ub 0.9 | actual 0.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:11:51,638 [INFO] Cold start: 15/30 readings (legacy 10-reading model until 30); ~15 more samples (~450s) to v4 bundle.
+2026-11-25 21:11:52,789 [INFO] pred 0.0 | ub 0.5 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:12:22,802 [INFO] Cold start: 16/30 readings (legacy 10-reading model until 30); ~14 more samples (~420s) to v4 bundle.
+2026-11-25 21:12:23,988 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:12:54,019 [INFO] Cold start: 17/30 readings (legacy 10-reading model until 30); ~13 more samples (~390s) to v4 bundle.
+2026-11-25 21:12:55,176 [INFO] pred 0.0 | ub 0.5 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:13:25,189 [INFO] Cold start: 18/30 readings (legacy 10-reading model until 30); ~12 more samples (~360s) to v4 bundle.
+2026-11-25 21:13:26,322 [INFO] pred 0.0 | ub 0.7 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:13:56,347 [INFO] Cold start: 19/30 readings (legacy 10-reading model until 30); ~11 more samples (~330s) to v4 bundle.
+2026-11-25 21:13:57,524 [INFO] pred 0.0 | ub 0.3 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:14:27,556 [INFO] Cold start: 20/30 readings (legacy 10-reading model until 30); ~10 more samples (~300s) to v4 bundle.
+2026-11-25 21:14:28,680 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:14:58,709 [INFO] Cold start: 21/30 readings (legacy 10-reading model until 30); ~9 more samples (~270s) to v4 bundle.
+2026-11-25 21:14:59,831 [INFO] pred 0.0 | ub 0.3 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:15:29,856 [INFO] Cold start: 22/30 readings (legacy 10-reading model until 30); ~8 more samples (~240s) to v4 bundle.
+2026-11-25 21:15:31,024 [INFO] pred 0.0 | ub 0.1 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:16:01,046 [INFO] Cold start: 23/30 readings (legacy 10-reading model until 30); ~7 more samples (~210s) to v4 bundle.
+2026-11-25 21:16:02,201 [INFO] pred 0.0 | ub 0.1 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:16:32,229 [INFO] Cold start: 24/30 readings (legacy 10-reading model until 30); ~6 more samples (~180s) to v4 bundle.
+2026-11-25 21:16:36,047 [INFO] pred 0.0 | ub 0.1 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:17:06,080 [INFO] Cold start: 25/30 readings (legacy 10-reading model until 30); ~5 more samples (~150s) to v4 bundle.
+2026-11-25 21:17:07,213 [INFO] pred 0.0 | ub 0.6 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:17:37,228 [INFO] Cold start: 26/30 readings (legacy 10-reading model until 30); ~4 more samples (~120s) to v4 bundle.
+2026-11-25 21:17:38,357 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:18:08,372 [INFO] Cold start: 27/30 readings (legacy 10-reading model until 30); ~3 more samples (~90s) to v4 bundle.
+2026-11-25 21:18:09,500 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:18:40,932 [INFO] Cold start: 28/30 readings (legacy 10-reading model until 30); ~2 more samples (~60s) to v4 bundle.
+2026-11-25 21:18:42,360 [INFO] pred 0.0 | ub 0.1 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:19:12,375 [INFO] Cold start: 29/30 readings (legacy 10-reading model until 30); ~1 more samples (~30s) to v4 bundle.
+2026-11-25 21:19:13,588 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+D:\proximascale\venv\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.4.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[ProximaScale] v2 model loaded from D:\proximascale\model\saved\proximascale_v4 (3 members, 30-reading window)
+2026-11-25 21:19:44,059 [INFO] pred 0.1 | ub 5.5 | actual 0.0 | band [10.0, 60.0] | mode=delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:20:14,421 [INFO] pred 0.1 | ub 5.4 | actual 0.0 | band [10.0, 60.0] | mode=delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:20:44,831 [INFO] pred 0.1 | ub 5.5 | actual 0.0 | band [10.0, 60.0] | mode=delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 21:21:18,440 [ERROR] scale_up failed creating proximascale-worker-1-1795621877134: 404 Client Error for http+docker://localnpipe/v1.54/images/create?tag=latest&fromImage=proximascale-worker: Not Found ("pull access denied for proximascale-worker, repository does not exist or may require 'docker login'")
+2026-11-25 21:21:18,441 [INFO] pred 99.1 | ub 100.0 | actual 100.0 | band [10.0, 61.6] | mode=delta_calibrated | anomaly=True \u2192 hold (anomaly_error)
+2026-11-25 21:21:50,519 [ERROR] scale_up failed creating proximascale-worker-1-1795621909275: 404 Client Error for http+docker://localnpipe/v1.54/images/create?tag=latest&fromImage=proximascale-worker: Not Found ("pull access denied for proximascale-worker, repository does not exist or may require 'docker login'")
+2026-11-25 21:21:50,519 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [10.0, 89.6] | mode=delta_calibrated | anomaly=True \u2192 hold (anomaly_error)
+2026-11-25 21:22:22,660 [ERROR] scale_up failed creating proximascale-worker-1-1795621941321: 404 Client Error for http+docker://localnpipe/v1.54/images/create?tag=latest&fromImage=proximascale-worker: Not Found ("pull access denied for proximascale-worker, repository does not exist or may require 'docker login'")
+2026-11-25 21:22:22,660 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [10.0, 90.0] | mode=delta_calibrated | anomaly=False \u2192 hold (upper_bound_risk_error)
+2026-11-25 21:22:53,433 [INFO] pred 25.2 | ub 30.6 | actual 29.0 | band [10.0, 90.0] | mode=delta_calibrated | anomaly=False \u2192 hold (in_band)
+2026-11-25 21:23:24,100 [INFO] pred 25.7 | ub 31.1 | actual 29.0 | band [10.0, 90.0] | mode=delta_calibrated | anomaly=False \u2192 hold (in_band)
+2026-11-25 21:24:04,921 [INFO] pred 25.1 | ub 30.4 | actual 29.0 | band [10.0, 90.0] | mode=delta_calibrated | anomaly=False \u2192 hold (in_band)
+2026-11-25 21:24:44,944 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:25:14,947 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:25:44,950 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:26:14,952 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:26:44,954 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:27:14,956 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:27:44,957 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:28:14,960 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:28:44,961 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.
+2026-11-25 21:29:14,964 [WARNING] Newest record (2026-11-25T21:22:52.088138) is stale — is `python -m monitoring.collector` running? Skipping this cycle.

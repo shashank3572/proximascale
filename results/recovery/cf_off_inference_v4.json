@@ -1,0 +1,42 @@
+{
+ "note": "v4 seed 0, 30 MC passes; correction at inference only (training unchanged); post-scaling mask = any flagged row in the 30-row v4 input",
+ "all": {
+  "windows": 17988,
+  "on": {
+   "rmse_actual": 4.348658217550082,
+   "mae_actual": 2.680063249388481,
+   "rmse_true": 4.372922959225306
+  },
+  "off": {
+   "rmse_actual": 4.346602770823138,
+   "mae_actual": 2.6780297136980207,
+   "rmse_true": 4.397151047330541
+  }
+ },
+ "with post-scaling rows in the 30-row input": {
+  "windows": 1404,
+  "on": {
+   "rmse_actual": 3.441138898233285,
+   "mae_actual": 2.7539954415954413,
+   "rmse_true": 3.6886083983867533
+  },
+  "off": {
+   "rmse_actual": 3.4077049741377836,
+   "mae_actual": 2.7279418518518517,
+   "rmse_true": 4.040810023625362
+  }
+ },
+ "without": {
+  "windows": 16584,
+  "on": {
+   "rmse_actual": 4.416935855672924,
+   "mae_actual": 2.6738041564158226,
+   "rmse_true": 4.4260018138378365
+  },
+  "off": {
+   "rmse_actual": 4.416935855672924,
+   "mae_actual": 2.6738041564158226,
+   "rmse_true": 4.4260018138378365
+  }
+ }
+}

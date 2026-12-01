@@ -1,0 +1,27 @@
+2026-11-25T21:55:26.307114 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 | Post-scaling: False
+2026-11-25T21:55:56.932822 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:56:26.952442 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:56:56.997597 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:57:27.024387 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:57:57.029324 | Container CPU: 0.03% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:58:27.052741 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:58:57.069629 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:59:27.113255 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:59:57.120324 | Container CPU: 0.03% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:00:27.149492 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:00:57.163325 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:01:29.728256 | Container CPU: 100.0% | Container Memory: 0.36% | Requests: 60 (2.00/s) | Post-scaling: False
+2026-11-25T22:01:59.968297 | Container CPU: 100.0% | Container Memory: 0.37% | Requests: 204 (6.77/s) | Post-scaling: True
+2026-11-25T22:02:29.849524 | Container CPU: 100.0% | Container Memory: 0.37% | Requests: 203 (6.78/s) | Post-scaling: True
+2026-11-25T22:02:58.991973 | Container CPU: 100.0% | Container Memory: 0.36% | Requests: 195 (6.70/s) | Post-scaling: True
+2026-11-25T22:03:28.772746 | Container CPU: 100.0% | Container Memory: 0.36% | Requests: 202 (6.72/s) | Post-scaling: True
+2026-11-25T22:03:56.358127 | Container CPU: 59.17% | Container Memory: 0.34% | Requests: 164 (5.48/s) | Post-scaling: False
+2026-11-25T22:04:26.398778 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: True
+2026-11-25T22:04:56.384098 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: True
+2026-11-25T22:05:26.422362 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:05:56.456816 | Container CPU: 0.01% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:06:26.499712 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:06:56.505505 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:07:26.508679 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:07:56.552243 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T22:08:26.549500 | Container CPU: 0.02% | Container Memory: 0.34% | Requests: 0 (0.00/s) | Post-scaling: False

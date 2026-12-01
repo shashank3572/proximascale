@@ -1,0 +1,1 @@
+{'rows': 121, 'windows_scored': 40, 'median_spacing_s': 63.1580845, 'max_gap_h': 35.162431973333334, 'rows_cpu_below_1pct': 83, 'rows_cpu_above_75pct': 2, 'onsets_above_75_in_targets': 1, 'mean_actual_target': 11.450999999999999, 'mean_prophet_level': 35.5702996002462}

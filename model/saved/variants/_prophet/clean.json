@@ -1,0 +1,7 @@
+{
+  "rows_fit": 67868,
+  "rows_dropped_post_scaling": 1440,
+  "rows_dropped_spikes": 2692,
+  "robust_sd": 3.5205937733193067,
+  "cut_sd": 3.5
+}

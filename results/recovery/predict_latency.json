@@ -1,0 +1,22 @@
+{
+  "created": "2026-11-25T21:47:23",
+  "type": "measured wall-clock latency of predict_load() on this machine (not a benchmark)",
+  "machine": {
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "python": "3.11.9",
+    "system": "Windows 10"
+  },
+  "bundle_active": true,
+  "window_readings": 30,
+  "import_s_model_predict_incl_tensorflow": 3.506,
+  "first_call_s_including_bundle_loading": 0.862,
+  "first_call_mode": "delta_calibrated",
+  "warm_calls": 30,
+  "warm_modes": [
+    "delta_calibrated"
+  ],
+  "warm_median_s": 0.507,
+  "warm_p95_s": 0.59,
+  "warm_max_s": 0.635,
+  "poll_interval_s": 30
+}

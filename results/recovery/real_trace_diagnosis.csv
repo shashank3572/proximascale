@@ -1,0 +1,5 @@
+model,windows,rmse,mae,mean_forecast
+persistence,40,35.4040,16.1553,13.0678
+v4 absolute (evaluated mode),40,34.5762,29.0848,33.1843
+v4 delta-calibrated (live default),40,35.4305,16.2001,13.1275
+Prophet alone,40,34.0714,30.9403,35.5703

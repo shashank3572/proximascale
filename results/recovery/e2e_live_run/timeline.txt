@@ -1,0 +1,6 @@
+2026-11-25T21:04:42+05:30 app up
+2026-11-25T21:04:42+05:30 collector pid 860, main pid 861; idle warm-up 16 min
+2026-11-25T21:20:43+05:30 spike: locust 20 users, 150 s
+2026-11-25T21:23:15+05:30 spike over; idle 6 min
+2026-11-25T21:29:17+05:30 stopped main + collector
+2026-11-25T21:30:54+05:30 done

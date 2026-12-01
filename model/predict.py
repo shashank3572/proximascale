@@ -33,6 +33,7 @@ at the residual-stacking LSTM artifact; see model/saved/README.md.
 
 import json
 import logging
+import math
 import os
 import sys
 import pickle
@@ -254,6 +255,43 @@ def _to_dicts(window):
     return list(window)
 
 
+def _sanitize_readings(window):
+    """Recovery fix R5: the collector writes request_rate = -1 when the app's
+    request counter is unreachable (a visible sentinel in the CSV). A negative
+    rate is not a measurement and is outside every scaler's fitted range, so
+    it never reaches the model: it is replaced by the newest valid rate
+    before it in the window (0.0 if there is none). Non-numeric values are
+    treated the same way. Returns new dicts; the caller's list is untouched."""
+    out, last_valid = [], None
+    for reading in window:
+        reading = dict(reading)
+        try:
+            rate = float(reading.get("request_rate", 0.0))
+        except (TypeError, ValueError):
+            rate = float("nan")
+        if not math.isfinite(rate) or rate < 0:
+            _warn_once("request_rate_sentinel",
+                       "request_rate unavailable (sentinel/negative) in the live window; "
+                       "using the last valid rate instead")
+            rate = last_valid if last_valid is not None else 0.0
+        else:
+            last_valid = rate
+        reading["request_rate"] = rate
+        out.append(reading)
+    return out
+
+
+def _finite_pct(value, name):
+    """Recovery fix R2: clamp a CPU % into 0-100, but REFUSE a non-finite
+    value. min(100, max(0, nan)) is 0.0 in Python, so a NaN forecast used to
+    reach the engine as "0 % CPU", i.e. a scale-down signal. Raising here
+    sends predict_load() to its explicit fallback instead."""
+    value = float(value)
+    if not math.isfinite(value):
+        raise ValueError(f"non-finite {name}: {value!r}")
+    return min(100.0, max(0.0, value))
+
+
 def _load_artifacts():
     """Loads the trained LSTM, feature scaler, residual scaler, and Prophet
     model ONCE. The .h5 file is tens of MB and must never be reloaded from
@@ -365,9 +403,12 @@ def predict_load(window, n_passes=None):
     global FORECAST_MODE, _live_offset
     # Accept MetricRecord objects from monitoring.storage
     # and dictionaries from tests/direct callers.
-    window = _to_dicts(window)
+    window = _sanitize_readings(_to_dicts(window))
 
-    current_cpu = float(window[-1].get("cpu_percent", 0.0)) if window else 0.0
+    try:
+        current_cpu = float(window[-1].get("cpu_percent", 0.0)) if window else 0.0
+    except (TypeError, ValueError):
+        current_cpu = float("nan")
 
     try:
         if len(window) < WINDOW_SIZE:
@@ -418,7 +459,9 @@ def predict_load(window, n_passes=None):
         model_now = prophet_now + uncertainty["mean"][0]
         predicted_load, upper_bound, offset = _apply_live_calibration(
             predicted_load, upper_bound, model_now, current_cpu)
-        FORECAST_MODE = "delta_calibrated" if calibration_enabled() else "absolute"
+        # The 10-reading cold-start model is NOT the evaluated v4 bundle: its
+        # mode is labelled so logs and the dashboard can tell them apart.
+        FORECAST_MODE = "legacy_" + ("delta_calibrated" if calibration_enabled() else "absolute")
         if offset:
             logger.debug("live calibration offset %+.2f (model_now=%.2f, live=%.2f)",
                          offset, model_now, current_cpu)
@@ -428,8 +471,8 @@ def predict_load(window, n_passes=None):
         # container was pegged at 100); clamping keeps the decision engine's
         # thresholds meaningful. The clamp preserves ORDER, so a bound above
         # 100 still reads as "very high risk" to the engine.
-        predicted_load = min(100.0, max(0.0, predicted_load))
-        upper_bound = min(100.0, max(0.0, upper_bound))
+        predicted_load = _finite_pct(predicted_load, "forecast")
+        upper_bound = _finite_pct(upper_bound, "upper bound")
 
         # Sanity check against the TRAINING scaler's fitted range: a MinMax
         # scaler projects anything outside [min, max] outside [0, 1] too, so
@@ -466,6 +509,12 @@ def predict_load(window, n_passes=None):
         # The degraded path re-anchors too, so it cannot inherit a stale
         # absolute baseline either.
         _live_offset = None
+        if not math.isfinite(current_cpu):
+            # No usable reading either: report "unknown" (NaN), which the
+            # engine turns into a hold (reason invalid_forecast), instead of
+            # a 0 % forecast that would read as a scale-down signal.
+            FORECAST_MODE = "unavailable"
+            return float("nan"), float("nan"), False
         fallback_mean = min(100.0, max(0.0, current_cpu * 1.15))
         fallback_upper = min(100.0, max(0.0, current_cpu * 1.3))
         return float(fallback_mean), float(fallback_upper), False
@@ -502,8 +551,8 @@ def _predict_v2(window, n_passes=None):
 
     check_feature_ranges(df, fc.members[0][1])
 
-    predicted_load = min(100.0, max(0.0, calibrated))
-    upper_bound = min(100.0, max(0.0, calibrated_upper))
+    predicted_load = _finite_pct(calibrated, "forecast")
+    upper_bound = _finite_pct(calibrated_upper, "upper bound")
     recent = pd.DataFrame(window[-WINDOW_SIZE:])
     if "post_scaling" not in recent.columns:
         recent["post_scaling"] = False

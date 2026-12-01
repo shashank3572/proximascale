@@ -1,0 +1,28 @@
+22:18:51
+........................................................................ [ 26%]
+........................................................................ [ 53%]
+........................................................................ [ 80%]
+......................................................                   [100%]
+============================== warnings summary ===============================
+tests/test_eval_dump.py::test_batched_hybrid_matches_predict_load
+tests/test_forecaster.py::test_live_and_batched_inputs_match
+tests/test_forecaster.py::test_predict_load_serves_v2_with_30_readings
+tests/test_model.py::test_predict_load_returns_three_values
+tests/test_model.py::test_scaler_loads_from_disk
+tests/test_model.py::test_scaler_has_3_features
+tests/test_model_artifacts.py::test_residual_scaler_is_single_column
+tests/test_recovery_audit.py::test_nan_forecast_from_the_model_falls_back_explicitly
+  D:\proximascale\venv\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.4.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_shap_explain.py::test_attribution_goes_to_the_feature_the_model_uses
+  D:\proximascale\venv\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+  [WinError 2] The system cannot find the file specified
+  Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+270 passed, 9 warnings in 128.87s (0:02:08)
+exit=0
+22:21:02

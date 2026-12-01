@@ -1,0 +1,42 @@
+{
+  "name": "ProximaScale v2: Prophet + residual LSTM, 30-step window, Prophet forecast as input",
+  "variant": "hx_w30_prophet",
+  "inputs": [
+    "cpu_percent",
+    "memory_percent",
+    "request_rate",
+    "yhat",
+    "yhat_f3"
+  ],
+  "window": 30,
+  "target": "residual",
+  "correct": true,
+  "prophet": "model/saved/proximascale_prophet.pkl",
+  "horizon": 3,
+  "members": [
+    "seed0",
+    "seed1",
+    "seed2"
+  ],
+  "default_passes": 30,
+  "trained_by": "model/train_variants.py --variants hx_w30_prophet (fair protocol: early stopping on the last 10% of the training period)",
+  "selected_by": "model/variant_eval.py, validation RMSE only (results/variants/selection.csv)",
+  "upper_bound": {
+    "method": "binned",
+    "level": 0.95,
+    "edges": [
+      0.21066758587429396,
+      0.25592090130041617,
+      0.3148787396454799,
+      0.422972441592818
+    ],
+    "q": [
+      5.102068136535237,
+      4.717169906224583,
+      4.810087962688031,
+      4.876917146286075,
+      4.842052493678355
+    ],
+    "fit_on": "validation period, rows 64800-71999 (model/tune_decisions.py)"
+  }
+}

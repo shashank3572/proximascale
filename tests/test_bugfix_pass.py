@@ -10,6 +10,10 @@ Covers the four live-observed bugs:
      collapsed to the same ~77/23/0 split regardless of what drove the decision.
   D. Dashboard lead_time read 0 whenever the proactive scale-up kept the
      container below the threshold for the whole visible window.
+     (Recovery fix R11, 2026-11-25: D's fallback counted BACK from a scale-up
+     to an earlier breach and showed that lag as a positive lead time; the
+     metric is now signed and None when there is no breach onset to measure,
+     so "no breach" and "late" stay distinguishable. Tests below updated.)
 """
 import builtins
 import csv
@@ -34,16 +38,19 @@ def test_collector_appends_to_live_file_not_training_csv(monkeypatch):
     monkeypatch.setattr(collector, "get_container_memory_percent", lambda: 40.0)
     monkeypatch.setattr(collector, "collect_request_count", lambda: 3)
     monkeypatch.setattr(collector, "is_post_scaling", lambda: False)
-    monkeypatch.setattr(collector.time, "sleep", lambda s: (_ for _ in ()).throw(StopIteration))
+    # Recovery fix: the old version stopped the loop by throwing StopIteration
+    # out of a generator expression inside time.sleep(). Since PEP 479 that is
+    # re-raised as RuntimeError, so the test failed on the stop mechanism, not
+    # on the property it checks. One bounded cycle with a no-op sleep checks
+    # the same property.
+    monkeypatch.setattr(collector.time, "sleep", lambda s: None)
 
     def fake_append_row(record, path=None):
         seen["path"] = path
-        raise StopIteration
 
     monkeypatch.setattr(collector, "append_row", fake_append_row)
 
-    with pytest.raises(StopIteration):
-        collector.collect_metrics()
+    collector.collect_metrics(max_cycles=1)
 
     live = storage.csv_path()
     training = storage.csv_path(training=True)
@@ -237,7 +244,7 @@ def _df_from_rows(rows):
     return pd.DataFrame(rows)
 
 
-def test_lead_time_counts_back_to_last_breach_when_no_future_breach():
+def test_lead_time_does_not_count_back_to_an_earlier_breach():
     from dashboard.live_plot import lead_time
 
     t0 = datetime(2026, 9, 22, 14, 0, 0)
@@ -247,9 +254,10 @@ def test_lead_time_counts_back_to_last_breach_when_no_future_breach():
         {"timestamp": t0 + timedelta(seconds=30), "actual_cpu": 40.0, "signal": "scale_up"},
         {"timestamp": t0 + timedelta(seconds=60), "actual_cpu": 35.0, "signal": "hold"},
     ]
-    # Old behaviour returned 0.0 here; now it measures back to the breach
-    # the scale-up preempted.
-    assert lead_time(_df_from_rows(rows), 75.0) == 30.0
+    # The bugfix pass returned 30.0 here (measured back to the breach); a
+    # scale-up 30 s AFTER a breach preempted nothing, and the window starts
+    # mid-breach, so there is no onset to measure a lead against (R11).
+    assert lead_time(_df_from_rows(rows), 75.0) is None
 
 
 def test_lead_time_forward_reading_unchanged():
@@ -263,7 +271,7 @@ def test_lead_time_forward_reading_unchanged():
     assert lead_time(_df_from_rows(rows), 75.0) == 90.0
 
 
-def test_lead_time_zero_only_when_no_breach_ever():
+def test_lead_time_is_none_when_no_breach_ever():
     from dashboard.live_plot import lead_time
 
     t0 = datetime(2026, 9, 22, 14, 0, 0)
@@ -271,4 +279,6 @@ def test_lead_time_zero_only_when_no_breach_ever():
         {"timestamp": t0, "actual_cpu": 40.0, "signal": "scale_up"},
         {"timestamp": t0 + timedelta(seconds=30), "actual_cpu": 45.0, "signal": "hold"},
     ]
-    assert lead_time(_df_from_rows(rows), 75.0) == 0.0
+    # No breach: nothing to measure (shown as "–"), never confused with a
+    # lead of 0 s, which now means "scaled only when the breach was seen" (R11).
+    assert lead_time(_df_from_rows(rows), 75.0) is None

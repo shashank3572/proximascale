@@ -1,0 +1,5 @@
+window_ends_s_before_crossing,spikes,current_cpu_mean,absolute_t1_mean,absolute_t3_mean,absolute_t3_above_75_pct,delta_t3_mean,delta_t3_above_75_pct,offset_mean
+90,36,31.76,32.53,32.66,0.00,31.86,0.00,-0.80
+60,36,49.47,68.00,83.91,94.44,65.39,0.00,-18.52
+30,36,66.69,81.42,83.79,100.00,69.02,8.33,-14.77
+0,36,83.93,84.38,85.05,100.00,84.61,100.00,-0.45

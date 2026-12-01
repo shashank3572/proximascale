@@ -1,0 +1,86 @@
+{
+  "created": "2026-11-25T21:03:45",
+  "docker_server": "29.4.0",
+  "image": "proximascale-app:latest",
+  "image_id": "sha256:28d590498a7d",
+  "passed": true,
+  "checks": [
+    {
+      "check": "A1 scale_up creates one worker",
+      "passed": true,
+      "returned": true,
+      "replicas": 1
+    },
+    {
+      "check": "A2 worker becomes healthy (Docker healthcheck)",
+      "passed": true,
+      "last_ready": true,
+      "seconds_to_ready": 6.6,
+      "health": [
+        "healthy"
+      ]
+    },
+    {
+      "check": "A3 worker is labelled and not reported as serving traffic",
+      "passed": true,
+      "labels": {
+        "proximascale.managed": "true",
+        "proximascale.prefix": "proximascale-e2e",
+        "proximascale.role": "worker"
+      },
+      "traffic_serving": [
+        false
+      ]
+    },
+    {
+      "check": "A4 scale_down removes it",
+      "passed": true,
+      "returned": true,
+      "replicas": 0,
+      "seconds": 5.2
+    },
+    {
+      "check": "B max_containers enforced, reported as max_reached (not error)",
+      "passed": true,
+      "first": true,
+      "second": false,
+      "reason": "max_reached",
+      "replicas": 1
+    },
+    {
+      "check": "C Docker failure reported as an error, no cooldown armed, nothing left behind",
+      "passed": true,
+      "reason": "cpu_high_error",
+      "error": "404 Client Error for http+docker://localnpipe/v1.54/images/create?tag=never&fromImage=proximascale-does-not-exist: Not Found (\"pull access denied for proximasca",
+      "leftovers": 0
+    },
+    {
+      "check": "D ROUTING: all requests reach the app container, none reach the worker",
+      "passed": true,
+      "requests_sent": 40,
+      "app_counted": 40,
+      "worker_counted": 0,
+      "conclusion": "workers are a resource pool; traffic is NOT distributed"
+    },
+    {
+      "check": "E engine + real actuator: up, guarded hold, down",
+      "passed": true,
+      "up": [
+        "scale_up",
+        "cpu_high",
+        1
+      ],
+      "guard": [
+        "hold",
+        "scale_down_guard",
+        1
+      ],
+      "down": [
+        "scale_down",
+        "cpu_low",
+        0
+      ]
+    }
+  ],
+  "type": "real Docker end-to-end (not mocked)"
+}

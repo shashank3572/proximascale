@@ -1,0 +1,86 @@
+2026-11-25 21:55:19,813 [INFO] \U0001f680 ProximaScale starting...
+2026-11-25 21:55:19,813 [WARNING] Using non-default config: config_demo.yaml (demo settings, not for report numbers)
+2026-11-25 21:55:20,242 [INFO] Docker reachable. Actuator mode: pool (load balancer: False) -- worker containers are a resource pool and do not receive traffic.
+2026-11-25 21:55:20,244 [INFO] Previous event log archived to D:\proximascale\logs\archive\events_20261125_215520.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795623920.833643   20432 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795623922.957938   20432 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-25 21:55:25,089 [INFO] Real loop starting. Poll interval: 30s
+2026-11-25 21:55:25,089 [WARNING] Only 0 records in CSV — need 10. ~10 more samples (~300s) from collector...
+2026-11-25 21:55:55,102 [WARNING] Only 1 records in CSV — need 10. ~9 more samples (~270s) from collector...
+2026-11-25 21:56:25,113 [WARNING] Only 2 records in CSV — need 10. ~8 more samples (~240s) from collector...
+2026-11-25 21:56:55,132 [WARNING] Only 3 records in CSV — need 10. ~7 more samples (~210s) from collector...
+2026-11-25 21:57:25,143 [WARNING] Only 4 records in CSV — need 10. ~6 more samples (~180s) from collector...
+2026-11-25 21:57:55,159 [WARNING] Only 5 records in CSV — need 10. ~5 more samples (~150s) from collector...
+2026-11-25 21:58:25,176 [WARNING] Only 6 records in CSV — need 10. ~4 more samples (~120s) from collector...
+2026-11-25 21:58:55,193 [WARNING] Only 7 records in CSV — need 10. ~3 more samples (~90s) from collector...
+2026-11-25 21:59:25,210 [WARNING] Only 8 records in CSV — need 10. ~2 more samples (~60s) from collector...
+2026-11-25 21:59:55,228 [WARNING] Only 9 records in CSV — need 10. ~1 more samples (~30s) from collector...
+2026-11-25 22:00:25,244 [INFO] Cold start: 10/30 readings (legacy 10-reading model until 30); ~20 more samples (~600s) to v4 bundle.
+[ProximaScale] LSTM model loaded from D:\proximascale\model\saved\proximascale_lstm.h5
+D:\proximascale\venv\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.4.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[ProximaScale] Feature scaler loaded
+[ProximaScale] Residual scaler loaded
+[ProximaScale] Prophet model loaded
+2026-11-25 22:00:27,796 [WARNING] feature 'cpu_percent' live range [0.01, 0.03] is outside the training range [5.00, 93.53]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+[ProximaScale] WARNING: feature 'cpu_percent' live range [0.01, 0.03] is outside the training range [5.00, 93.53]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+2026-11-25 22:00:27,797 [WARNING] feature 'memory_percent' live range [0.29, 0.29] is outside the training range [23.10, 81.54]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+[ProximaScale] WARNING: feature 'memory_percent' live range [0.29, 0.29] is outside the training range [23.10, 81.54]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+2026-11-25 22:00:27,797 [WARNING] feature 'request_rate' live range [0.00, 0.00] is outside the training range [12.50, 1446.00]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+[ProximaScale] WARNING: feature 'request_rate' live range [0.00, 0.00] is outside the training range [12.50, 1446.00]; the model sees an extrapolated input channel. Consider retraining on live-scale data.
+2026-11-25 22:00:27,813 [INFO] pred 0.0 | ub 0.3 | actual 0.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 22:00:57,841 [INFO] Cold start: 12/30 readings (legacy 10-reading model until 30); ~18 more samples (~540s) to v4 bundle.
+2026-11-25 22:00:59,979 [INFO] pred 0.0 | ub 0.9 | actual 0.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)
+2026-11-25 22:01:30,009 [INFO] Cold start: 13/30 readings (legacy 10-reading model until 30); ~17 more samples (~510s) to v4 bundle.
+2026-11-25 22:01:39,392 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=True \u2192 scale_up (anomaly)
+2026-11-25 22:01:39,392 [INFO] Action: scale_up executed.
+D:\proximascale\venv\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "D:\proximascale\venv\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\rshre\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rshre\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\rshre\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-25 22:01:42,010 [INFO] SHAP: CPU% 89.6%, Memory% 0.0%, Request Rate 10.4%
+2026-11-25 22:02:12,073 [INFO] Cold start: 14/30 readings (legacy 10-reading model until 30); ~16 more samples (~480s) to v4 bundle.
+2026-11-25 22:02:14,391 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [30.0, 75.0] | mode=legacy_delta_calibrated | anomaly=True \u2192 hold (anomaly_interval)
+2026-11-25 22:02:44,445 [INFO] Cold start: 15/30 readings (legacy 10-reading model until 30); ~15 more samples (~450s) to v4 bundle.
+2026-11-25 22:02:52,822 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 scale_up (upper_bound_risk)
+2026-11-25 22:02:52,822 [INFO] Action: scale_up executed.
+2026-11-25 22:02:53,354 [INFO] SHAP: CPU% 91.6%, Memory% 5.2%, Request Rate 3.2%
+2026-11-25 22:03:23,426 [INFO] Cold start: 16/30 readings (legacy 10-reading model until 30); ~14 more samples (~420s) to v4 bundle.
+2026-11-25 22:03:25,767 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (cooldown)
+2026-11-25 22:03:55,853 [INFO] Cold start: 17/30 readings (legacy 10-reading model until 30); ~13 more samples (~390s) to v4 bundle.
+2026-11-25 22:04:03,419 [INFO] pred 100.0 | ub 100.0 | actual 100.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 scale_up (upper_bound_risk)
+2026-11-25 22:04:03,419 [INFO] Action: scale_up executed.
+2026-11-25 22:04:04,323 [INFO] SHAP: CPU% 88.6%, Memory% 4.8%, Request Rate 6.6%
+2026-11-25 22:04:34,437 [INFO] Cold start: 19/30 readings (legacy 10-reading model until 30); ~11 more samples (~330s) to v4 bundle.
+2026-11-25 22:04:36,648 [INFO] pred 0.0 | ub 0.7 | actual 0.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (cooldown)
+2026-11-25 22:05:06,741 [INFO] Cold start: 20/30 readings (legacy 10-reading model until 30); ~10 more samples (~300s) to v4 bundle.
+2026-11-25 22:05:14,024 [INFO] pred 0.0 | ub 1.1 | actual 0.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 scale_down (cpu_low)
+2026-11-25 22:05:14,024 [INFO] Action: scale_down executed.
+2026-11-25 22:05:44,122 [INFO] Cold start: 21/30 readings (legacy 10-reading model until 30); ~9 more samples (~270s) to v4 bundle.
+2026-11-25 22:05:46,287 [INFO] pred 0.0 | ub 1.0 | actual 0.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (cooldown)
+2026-11-25 22:06:16,380 [INFO] Cold start: 22/30 readings (legacy 10-reading model until 30); ~8 more samples (~240s) to v4 bundle.
+2026-11-25 22:06:23,776 [INFO] pred 0.0 | ub 0.5 | actual 0.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 scale_down (cpu_low)
+2026-11-25 22:06:23,776 [INFO] Action: scale_down executed.
+2026-11-25 22:06:53,846 [INFO] Cold start: 23/30 readings (legacy 10-reading model until 30); ~7 more samples (~210s) to v4 bundle.
+2026-11-25 22:06:55,903 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (cooldown)
+2026-11-25 22:07:25,961 [INFO] Cold start: 24/30 readings (legacy 10-reading model until 30); ~6 more samples (~180s) to v4 bundle.
+2026-11-25 22:07:33,140 [INFO] pred 0.0 | ub 0.3 | actual 0.0 | band [10.0, 90.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 scale_down (cpu_low)
+2026-11-25 22:07:33,140 [INFO] Action: scale_down executed.
+2026-11-25 22:08:03,174 [INFO] Cold start: 26/30 readings (legacy 10-reading model until 30); ~4 more samples (~120s) to v4 bundle.
+2026-11-25 22:08:04,970 [INFO] pred 0.0 | ub 0.0 | actual 0.0 | band [10.0, 62.1] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (cooldown)
+2026-11-25 22:08:35,011 [INFO] Cold start: 27/30 readings (legacy 10-reading model until 30); ~3 more samples (~90s) to v4 bundle.
+2026-11-25 22:08:37,219 [INFO] pred 0.0 | ub 0.2 | actual 0.0 | band [10.0, 60.0] | mode=legacy_delta_calibrated | anomaly=False \u2192 hold (min_reached)

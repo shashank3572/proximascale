@@ -140,6 +140,18 @@ def build_windows(test_df, indices, counterfactual=True):
     return windows
 
 
+def bundle_history_frame(full_df, counterfactual=True):
+    """The frame a --bundle run reads its LSTM history from
+    (StackedForecaster.history_inputs). Recovery fix R9: --no-counterfactual
+    used to clear the flags only in build_windows()' window dicts, which the
+    bundle path never reads, so a bundle "cf_off" dump was the correction-on
+    dump while meta.json said counterfactual_at_inference: false. With
+    counterfactual=False every post_scaling flag is cleared here as well."""
+    if counterfactual:
+        return full_df
+    return full_df.assign(post_scaling=False)
+
+
 def anomaly_settings():
     """(z threshold, CPU floor). predict_load() resolves these from
     config.yaml on every call; here they are resolved once."""
@@ -413,7 +425,8 @@ def main(argv=None):
         from forecaster import StackedForecaster
         _log(f"v2 inputs from {_display_path(args.bundle)} (history read from metrics.csv)...")
         probe = StackedForecaster(args.bundle, prophet_model)
-        X_v2, prophet_v2 = probe.history_inputs(full_df, split_idx + t)
+        X_v2, prophet_v2 = probe.history_inputs(
+            bundle_history_frame(full_df, counterfactual=not args.no_counterfactual), split_idx + t)
         if not args.no_counterfactual and not probe.correct:
             raise ValueError("bundle config has correct=false")
         diff = float(np.max(np.abs(prophet_v2 - prophet_fc)))

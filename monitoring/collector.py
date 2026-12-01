@@ -314,14 +314,30 @@ def _tick_seconds(default: float = 3.0, path: str = None) -> float:
 
 
 def is_post_scaling() -> bool:
-    """True while the latest scale event's cooldown window is still active.
+    """True while the latest scale-UP event's cooldown window is still active.
 
     Reads the JSON array written by decision/scaling_log.py.
     Window (s) = expires_after_steps * tick_seconds (== cooldown_seconds).
+
+    Recovery fix R6: only scale_up events count. The training data's
+    post_scaling flag marks the rows right after ADDED capacity (CPU x 0.8,
+    model/generate_realistic_data.py), and the counterfactual correction
+    blends those rows back toward the pre-scaling level. After a scale-down
+    that blend would pull a RISING load down and delay the next scale-up.
+    (In pool mode, without a load balancer, a scale-up does not change the
+    measured container's load at all -- see actuator/docker_scaler.py.)
     """
     try:
         events = read_scaling_events()
     except (OSError, json.JSONDecodeError):
+        return False
+    if not events:
+        return False
+    try:
+        events = [e for e in events if e.get("action", "scale_up") == "scale_up"]
+    except AttributeError:
+        logger.warning("scaling_events.json has malformed entries; "
+                       "treating as not post-scaling")
         return False
     if not events:
         return False

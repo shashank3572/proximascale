@@ -1,0 +1,2 @@
+proximascale-app:latest 28d590498a7d
+proximascale-worker:latest 28d590498a7d

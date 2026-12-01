@@ -44,11 +44,17 @@ docker images --format "{{.Repository}}:{{.Tag}}" | Select-String proximascale
 # proximascale-nginx:latest
 ```
 
-If `proximascale-app` is missing, build it from the repository root:
+If `proximascale-app` or `proximascale-worker` is missing, build the image from
+the repository root under both names (the scaler starts workers from
+`proximascale-worker:latest`; with only the app tag every scale-up fails with
+`404 pull access denied`, measured 2026-11-25):
 
 ```powershell
-docker build -f app/Dockerfile -t proximascale-app .
+docker build -f app/Dockerfile -t proximascale-app -t proximascale-worker:latest .
 ```
+
+`proximascale-nginx` is optional: no proxy configuration ships with this
+repository and pool mode does not use it (§10).
 
 ---
 

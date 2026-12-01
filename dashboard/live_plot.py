@@ -264,32 +264,46 @@ def shap_chart(pct: dict):
     return fig
 
 
-def lead_time(df: pd.DataFrame, threshold: float = FALLBACK_THRESHOLD) -> float:
-    """Seconds between a scale_up and the threshold breach it preempted.
+LEAD_LOOKBACK_S = 300.0  # an earlier scale-up is not credited to the breach
 
-    A proactive scale-up fires BEFORE the breach, so the primary reading is
-    the next breach after the newest scale_up. But a healthy proactive
-    response can hold the container below the threshold for the whole visible
-    window -- which used to display as lead time 0, indistinguishable from
-    having scaled too late. Fallback: measure from the newest scale_up
-    BACKWARD to the most recent breach (how long ago we reacted to the last
-    one), which stays positive while the fleet holds steady.
+
+def lead_time(df: pd.DataFrame, threshold: float = FALLBACK_THRESHOLD):
+    """Signed lead of the newest breach in the window, in seconds, or None.
+
+    Recovery fix R11. A breach onset is the first reading at or above
+    `threshold` that follows a reading below it (a window that starts in the
+    middle of a breach has no visible onset). The scale-up credited to it is
+    the first one after the previous breach ended, at most LEAD_LOOKBACK_S
+    before the onset, and before this breach ended.
+      positive  the scale-up came that many seconds BEFORE the breach began
+      0 / < 0   it came with or after the breach (a reaction, i.e. lag)
+      None      no visible onset, or no scale-up for it
+    The previous version measured from the newest scale-up to the next reading
+    above the threshold, or back to the last one, so scale-ups issued during or
+    after a breach were shown as a positive lead time.
     """
-    ups = df[df["signal"] == "scale_up"]
+    if df is None or df.empty or "signal" not in df.columns:
+        return None
+    d = df.reset_index(drop=True)
+    cpu = pd.to_numeric(d["actual_cpu"], errors="coerce")
+    above = (cpu >= threshold).to_numpy()
+    below = (cpu < threshold).to_numpy()
+    onsets = [i for i in range(1, len(d)) if above[i] and below[i - 1]]
+    if not onsets:
+        return None
+    i = onsets[-1]
+    t_on = d.loc[i, "timestamp"]
+    start = t_on - pd.Timedelta(seconds=LEAD_LOOKBACK_S)
+    earlier = [k for k in range(i) if above[k]]
+    if earlier:
+        start = max(start, d.loc[earlier[-1], "timestamp"])
+    ups = d[(d["signal"] == "scale_up") & (d["timestamp"] > start)]
+    ended = [j for j in range(i + 1, len(d)) if below[j]]
+    if ended:
+        ups = ups[ups["timestamp"] < d.loc[ended[0], "timestamp"]]
     if ups.empty:
-        return 0.0
-    t_scale = ups.iloc[-1]["timestamp"]
-
-    after = df[(df["timestamp"] > t_scale) &
-               (df["actual_cpu"] >= threshold)]
-    if not after.empty:
-        return (after.iloc[0]["timestamp"] - t_scale).total_seconds()
-
-    before = df[(df["timestamp"] < t_scale) &
-                (df["actual_cpu"] >= threshold)]
-    if before.empty:
-        return 0.0
-    return (t_scale - before.iloc[-1]["timestamp"]).total_seconds()
+        return None
+    return float((t_on - ups.iloc[0]["timestamp"]).total_seconds())
 
 
 # ── Render ────────────────────────────────────────────────────────────────────
@@ -334,13 +348,19 @@ def render(df: pd.DataFrame, threshold: float = FALLBACK_THRESHOLD, is_live: boo
     # ── Top metric cards ──────────────────────────────────────────────────
     c1, c2, c3, c4, c5 = st.columns(5)
     reps = last.get("replicas")
-    c1.metric("Replicas (running workers)",
+    c1.metric("Worker containers (pool, no traffic)",
               "?" if pd.isna(reps) else int(reps))
     c2.metric("Actual CPU%", "?" if pd.isna(last["actual_cpu"]) else f"{last['actual_cpu']:.1f}")
     c3.metric("Predicted CPU%",
               "?" if pd.isna(last["predicted_cpu"]) else f"{last['predicted_cpu']:.1f}")
     c4.metric("Upper threshold (effective)", f"{float(upper.iloc[-1]):.1f}")
-    c5.metric("Lead time (s)", f"{lead_time(df, float(upper.iloc[-1])):.0f}")
+    lead = lead_time(df, threshold)
+    c5.metric(f"Lead before last {threshold:.0f}% breach (s)",
+              "–" if lead is None else f"{lead:.0f}",
+              help="Onset of the newest breach minus the first scale-up since the previous "
+                   "breach. Positive: the scale-up came first (anticipated). 0 or negative: "
+                   "it came with or after the breach (reactive). –: no breach onset or no "
+                   "scale-up in the visible window.")
 
     # ── Main chart ────────────────────────────────────────────────────────
     st.subheader("CPU — actual vs predicted, with the effective adaptive band")

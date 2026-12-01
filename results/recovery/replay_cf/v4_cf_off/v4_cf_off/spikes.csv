@@ -1,0 +1,361 @@
+policy,seed,onset_row,outcome,lead_s,delay_s,replicas_at_onset,capacity_up_before_onset,onset_ts
+P0 Reactive,0,448,anticipated,30,,2,True,2026-10-14T03:44:00
+P0 Reactive,0,888,anticipated,30,,2,True,2026-10-14T07:24:00
+P0 Reactive,0,1036,anticipated,30,,2,True,2026-10-14T08:38:00
+P0 Reactive,0,1621,at_max,,,10,False,2026-10-14T13:30:30
+P0 Reactive,0,2375,anticipated,60,,10,True,2026-10-14T19:47:30
+P0 Reactive,0,2547,anticipated,30,,5,True,2026-10-14T21:13:30
+P0 Reactive,0,3389,anticipated,30,,2,True,2026-10-15T04:14:30
+P0 Reactive,0,3642,anticipated,30,,2,True,2026-10-15T06:21:00
+P0 Reactive,0,4416,anticipated,60,,3,True,2026-10-15T12:48:00
+P0 Reactive,0,4647,at_max,,,10,False,2026-10-15T14:43:30
+P0 Reactive,0,5208,reacted,,30,3,False,2026-10-15T19:24:00
+P0 Reactive,0,5806,anticipated,30,,2,True,2026-10-16T00:23:00
+P0 Reactive,0,6076,reacted,,0,1,False,2026-10-16T02:38:00
+P0 Reactive,0,6761,anticipated,30,,2,True,2026-10-16T08:20:30
+P0 Reactive,0,7239,anticipated,30,,2,True,2026-10-16T12:19:30
+P0 Reactive,0,7859,anticipated,60,,2,True,2026-10-16T17:29:30
+P0 Reactive,0,8450,anticipated,30,,2,True,2026-10-16T22:25:00
+P0 Reactive,0,8807,anticipated,30,,2,True,2026-10-17T01:23:30
+P0 Reactive,0,9197,reacted,,0,1,False,2026-10-17T04:38:30
+P0 Reactive,0,9696,anticipated,30,,2,True,2026-10-17T08:48:00
+P0 Reactive,0,10201,anticipated,30,,2,True,2026-10-17T13:00:30
+P0 Reactive,0,10872,anticipated,30,,2,True,2026-10-17T18:36:00
+P0 Reactive,0,11160,anticipated,30,,2,True,2026-10-17T21:00:00
+P0 Reactive,0,11593,reacted,,0,1,False,2026-10-18T00:36:30
+P0 Reactive,0,12165,reacted,,0,1,False,2026-10-18T05:22:30
+P0 Reactive,0,12531,anticipated,30,,2,True,2026-10-18T08:25:30
+P0 Reactive,0,13067,anticipated,30,,2,True,2026-10-18T12:53:30
+P0 Reactive,0,13560,anticipated,30,,2,True,2026-10-18T17:00:00
+P0 Reactive,0,14353,reacted,,0,1,False,2026-10-18T23:36:30
+P0 Reactive,0,14832,reacted,,0,1,False,2026-10-19T03:36:00
+P0 Reactive,0,15321,anticipated,30,,2,True,2026-10-19T07:40:30
+P0 Reactive,0,15720,anticipated,30,,2,True,2026-10-19T11:00:00
+P0 Reactive,0,16330,at_max,,,10,False,2026-10-19T16:05:00
+P0 Reactive,0,16591,anticipated,30,,5,True,2026-10-19T18:15:30
+P0 Reactive,0,17409,anticipated,30,,2,True,2026-10-20T01:04:30
+P0 Reactive,0,17737,anticipated,30,,2,True,2026-10-20T03:48:30
+P1 Univariate LSTM,0,448,anticipated,60,,2,True,2026-10-14T03:44:00
+P1 Univariate LSTM,0,888,anticipated,60,,2,True,2026-10-14T07:24:00
+P1 Univariate LSTM,0,1036,anticipated,60,,2,True,2026-10-14T08:38:00
+P1 Univariate LSTM,0,1621,reacted,,0,2,False,2026-10-14T13:30:30
+P1 Univariate LSTM,0,2375,anticipated,30,,5,True,2026-10-14T19:47:30
+P1 Univariate LSTM,0,2547,anticipated,60,,6,True,2026-10-14T21:13:30
+P1 Univariate LSTM,0,3389,anticipated,60,,2,True,2026-10-15T04:14:30
+P1 Univariate LSTM,0,3642,anticipated,60,,2,True,2026-10-15T06:21:00
+P1 Univariate LSTM,0,4416,anticipated,30,,2,True,2026-10-15T12:48:00
+P1 Univariate LSTM,0,4647,reacted,,0,3,False,2026-10-15T14:43:30
+P1 Univariate LSTM,0,5208,anticipated,60,,5,True,2026-10-15T19:24:00
+P1 Univariate LSTM,0,5806,anticipated,60,,2,True,2026-10-16T00:23:00
+P1 Univariate LSTM,0,6076,anticipated,60,,2,True,2026-10-16T02:38:00
+P1 Univariate LSTM,0,6761,anticipated,60,,2,True,2026-10-16T08:20:30
+P1 Univariate LSTM,0,7239,anticipated,30,,2,True,2026-10-16T12:19:30
+P1 Univariate LSTM,0,7859,anticipated,60,,3,True,2026-10-16T17:29:30
+P1 Univariate LSTM,0,8450,anticipated,60,,2,True,2026-10-16T22:25:00
+P1 Univariate LSTM,0,8807,anticipated,60,,2,True,2026-10-17T01:23:30
+P1 Univariate LSTM,0,9197,anticipated,60,,2,True,2026-10-17T04:38:30
+P1 Univariate LSTM,0,9696,anticipated,60,,2,True,2026-10-17T08:48:00
+P1 Univariate LSTM,0,10201,anticipated,60,,2,True,2026-10-17T13:00:30
+P1 Univariate LSTM,0,10872,anticipated,60,,3,True,2026-10-17T18:36:00
+P1 Univariate LSTM,0,11160,anticipated,60,,2,True,2026-10-17T21:00:00
+P1 Univariate LSTM,0,11593,anticipated,60,,2,True,2026-10-18T00:36:30
+P1 Univariate LSTM,0,12165,anticipated,60,,2,True,2026-10-18T05:22:30
+P1 Univariate LSTM,0,12531,anticipated,60,,2,True,2026-10-18T08:25:30
+P1 Univariate LSTM,0,13067,anticipated,30,,2,True,2026-10-18T12:53:30
+P1 Univariate LSTM,0,13560,anticipated,30,,3,True,2026-10-18T17:00:00
+P1 Univariate LSTM,0,14353,anticipated,60,,2,True,2026-10-18T23:36:30
+P1 Univariate LSTM,0,14832,anticipated,60,,2,True,2026-10-19T03:36:00
+P1 Univariate LSTM,0,15321,anticipated,60,,2,True,2026-10-19T07:40:30
+P1 Univariate LSTM,0,15720,anticipated,30,,2,True,2026-10-19T11:00:00
+P1 Univariate LSTM,0,16330,anticipated,30,,3,True,2026-10-19T16:05:00
+P1 Univariate LSTM,0,16591,anticipated,30,,4,True,2026-10-19T18:15:30
+P1 Univariate LSTM,0,17409,anticipated,60,,2,True,2026-10-20T01:04:30
+P1 Univariate LSTM,0,17737,anticipated,60,,2,True,2026-10-20T03:48:30
+P2 ProximaScale mean,0,448,anticipated,60,,2,True,2026-10-14T03:44:00
+P2 ProximaScale mean,0,888,anticipated,60,,2,True,2026-10-14T07:24:00
+P2 ProximaScale mean,0,1036,anticipated,60,,3,True,2026-10-14T08:38:00
+P2 ProximaScale mean,0,1621,anticipated,30,,5,True,2026-10-14T13:30:30
+P2 ProximaScale mean,0,2375,anticipated,60,,7,True,2026-10-14T19:47:30
+P2 ProximaScale mean,0,2547,anticipated,60,,8,True,2026-10-14T21:13:30
+P2 ProximaScale mean,0,3389,anticipated,60,,2,True,2026-10-15T04:14:30
+P2 ProximaScale mean,0,3642,anticipated,60,,2,True,2026-10-15T06:21:00
+P2 ProximaScale mean,0,4416,anticipated,60,,2,True,2026-10-15T12:48:00
+P2 ProximaScale mean,0,4647,anticipated,30,,4,True,2026-10-15T14:43:30
+P2 ProximaScale mean,0,5208,anticipated,60,,6,True,2026-10-15T19:24:00
+P2 ProximaScale mean,0,5806,anticipated,60,,2,True,2026-10-16T00:23:00
+P2 ProximaScale mean,0,6076,anticipated,60,,2,True,2026-10-16T02:38:00
+P2 ProximaScale mean,0,6761,anticipated,60,,2,True,2026-10-16T08:20:30
+P2 ProximaScale mean,0,7239,anticipated,60,,2,True,2026-10-16T12:19:30
+P2 ProximaScale mean,0,7859,anticipated,60,,4,True,2026-10-16T17:29:30
+P2 ProximaScale mean,0,8450,anticipated,60,,2,True,2026-10-16T22:25:00
+P2 ProximaScale mean,0,8807,anticipated,60,,2,True,2026-10-17T01:23:30
+P2 ProximaScale mean,0,9197,anticipated,60,,2,True,2026-10-17T04:38:30
+P2 ProximaScale mean,0,9696,anticipated,60,,2,True,2026-10-17T08:48:00
+P2 ProximaScale mean,0,10201,anticipated,60,,2,True,2026-10-17T13:00:30
+P2 ProximaScale mean,0,10872,anticipated,60,,4,True,2026-10-17T18:36:00
+P2 ProximaScale mean,0,11160,anticipated,60,,2,True,2026-10-17T21:00:00
+P2 ProximaScale mean,0,11593,anticipated,60,,2,True,2026-10-18T00:36:30
+P2 ProximaScale mean,0,12165,anticipated,60,,2,True,2026-10-18T05:22:30
+P2 ProximaScale mean,0,12531,anticipated,60,,2,True,2026-10-18T08:25:30
+P2 ProximaScale mean,0,13067,anticipated,60,,2,True,2026-10-18T12:53:30
+P2 ProximaScale mean,0,13560,anticipated,60,,4,True,2026-10-18T17:00:00
+P2 ProximaScale mean,0,14353,anticipated,60,,2,True,2026-10-18T23:36:30
+P2 ProximaScale mean,0,14832,anticipated,60,,2,True,2026-10-19T03:36:00
+P2 ProximaScale mean,0,15321,anticipated,60,,2,True,2026-10-19T07:40:30
+P2 ProximaScale mean,0,15720,anticipated,60,,2,True,2026-10-19T11:00:00
+P2 ProximaScale mean,0,16330,anticipated,60,,4,True,2026-10-19T16:05:00
+P2 ProximaScale mean,0,16591,anticipated,60,,6,True,2026-10-19T18:15:30
+P2 ProximaScale mean,0,17409,anticipated,60,,2,True,2026-10-20T01:04:30
+P2 ProximaScale mean,0,17737,anticipated,60,,2,True,2026-10-20T03:48:30
+P3 + upper bound,0,448,anticipated,60,,2,True,2026-10-14T03:44:00
+P3 + upper bound,0,888,anticipated,60,,2,True,2026-10-14T07:24:00
+P3 + upper bound,0,1036,anticipated,60,,4,True,2026-10-14T08:38:00
+P3 + upper bound,0,1621,at_max,,,10,False,2026-10-14T13:30:30
+P3 + upper bound,0,2375,at_max,,,10,False,2026-10-14T19:47:30
+P3 + upper bound,0,2547,anticipated,60,,10,True,2026-10-14T21:13:30
+P3 + upper bound,0,3389,anticipated,60,,2,True,2026-10-15T04:14:30
+P3 + upper bound,0,3642,anticipated,60,,2,True,2026-10-15T06:21:00
+P3 + upper bound,0,4416,reacted,,0,4,True,2026-10-15T12:48:00
+P3 + upper bound,0,4647,at_max,,,10,False,2026-10-15T14:43:30
+P3 + upper bound,0,5208,at_max,,,10,False,2026-10-15T19:24:00
+P3 + upper bound,0,5806,anticipated,60,,2,True,2026-10-16T00:23:00
+P3 + upper bound,0,6076,anticipated,60,,2,True,2026-10-16T02:38:00
+P3 + upper bound,0,6761,anticipated,60,,2,True,2026-10-16T08:20:30
+P3 + upper bound,0,7239,anticipated,60,,2,True,2026-10-16T12:19:30
+P3 + upper bound,0,7859,anticipated,60,,4,True,2026-10-16T17:29:30
+P3 + upper bound,0,8450,anticipated,60,,2,True,2026-10-16T22:25:00
+P3 + upper bound,0,8807,anticipated,60,,2,True,2026-10-17T01:23:30
+P3 + upper bound,0,9197,anticipated,60,,2,True,2026-10-17T04:38:30
+P3 + upper bound,0,9696,anticipated,60,,2,True,2026-10-17T08:48:00
+P3 + upper bound,0,10201,anticipated,60,,2,True,2026-10-17T13:00:30
+P3 + upper bound,0,10872,anticipated,60,,4,True,2026-10-17T18:36:00
+P3 + upper bound,0,11160,anticipated,60,,2,True,2026-10-17T21:00:00
+P3 + upper bound,0,11593,anticipated,60,,2,True,2026-10-18T00:36:30
+P3 + upper bound,0,12165,anticipated,60,,2,True,2026-10-18T05:22:30
+P3 + upper bound,0,12531,anticipated,60,,2,True,2026-10-18T08:25:30
+P3 + upper bound,0,13067,anticipated,60,,2,True,2026-10-18T12:53:30
+P3 + upper bound,0,13560,anticipated,60,,4,True,2026-10-18T17:00:00
+P3 + upper bound,0,14353,anticipated,60,,2,True,2026-10-18T23:36:30
+P3 + upper bound,0,14832,anticipated,60,,2,True,2026-10-19T03:36:00
+P3 + upper bound,0,15321,anticipated,60,,2,True,2026-10-19T07:40:30
+P3 + upper bound,0,15720,anticipated,60,,2,True,2026-10-19T11:00:00
+P3 + upper bound,0,16330,at_max,,,10,False,2026-10-19T16:05:00
+P3 + upper bound,0,16591,at_max,,,10,False,2026-10-19T18:15:30
+P3 + upper bound,0,17409,anticipated,60,,2,True,2026-10-20T01:04:30
+P3 + upper bound,0,17737,anticipated,60,,2,True,2026-10-20T03:48:30
+P4 Full,0,448,anticipated,60,,3,True,2026-10-14T03:44:00
+P4 Full,0,888,anticipated,60,,5,True,2026-10-14T07:24:00
+P4 Full,0,1036,anticipated,60,,10,True,2026-10-14T08:38:00
+P4 Full,0,1621,at_max,,,10,False,2026-10-14T13:30:30
+P4 Full,0,2375,at_max,,,10,False,2026-10-14T19:47:30
+P4 Full,0,2547,at_max,,,10,False,2026-10-14T21:13:30
+P4 Full,0,3389,anticipated,60,,3,True,2026-10-15T04:14:30
+P4 Full,0,3642,anticipated,60,,3,True,2026-10-15T06:21:00
+P4 Full,0,4416,at_max,,,10,False,2026-10-15T12:48:00
+P4 Full,0,4647,at_max,,,10,False,2026-10-15T14:43:30
+P4 Full,0,5208,at_max,,,10,False,2026-10-15T19:24:00
+P4 Full,0,5806,anticipated,60,,4,True,2026-10-16T00:23:00
+P4 Full,0,6076,anticipated,60,,3,True,2026-10-16T02:38:00
+P4 Full,0,6761,anticipated,60,,3,True,2026-10-16T08:20:30
+P4 Full,0,7239,at_max,,,10,False,2026-10-16T12:19:30
+P4 Full,0,7859,at_max,,,10,False,2026-10-16T17:29:30
+P4 Full,0,8450,anticipated,60,,3,True,2026-10-16T22:25:00
+P4 Full,0,8807,anticipated,60,,3,True,2026-10-17T01:23:30
+P4 Full,0,9197,anticipated,60,,4,True,2026-10-17T04:38:30
+P4 Full,0,9696,anticipated,60,,3,True,2026-10-17T08:48:00
+P4 Full,0,10201,at_max,,,10,False,2026-10-17T13:00:30
+P4 Full,0,10872,at_max,,,10,False,2026-10-17T18:36:00
+P4 Full,0,11160,anticipated,60,,3,True,2026-10-17T21:00:00
+P4 Full,0,11593,anticipated,60,,5,True,2026-10-18T00:36:30
+P4 Full,0,12165,anticipated,60,,3,True,2026-10-18T05:22:30
+P4 Full,0,12531,anticipated,60,,3,True,2026-10-18T08:25:30
+P4 Full,0,13067,at_max,,,10,False,2026-10-18T12:53:30
+P4 Full,0,13560,at_max,,,10,False,2026-10-18T17:00:00
+P4 Full,0,14353,anticipated,60,,3,True,2026-10-18T23:36:30
+P4 Full,0,14832,anticipated,60,,3,True,2026-10-19T03:36:00
+P4 Full,0,15321,anticipated,60,,3,True,2026-10-19T07:40:30
+P4 Full,0,15720,at_max,,,10,False,2026-10-19T11:00:00
+P4 Full,0,16330,at_max,,,10,False,2026-10-19T16:05:00
+P4 Full,0,16591,at_max,,,10,False,2026-10-19T18:15:30
+P4 Full,0,17409,anticipated,60,,3,True,2026-10-20T01:04:30
+P4 Full,0,17737,anticipated,60,,3,True,2026-10-20T03:48:30
+"P5 Full, static thresholds",0,448,anticipated,60,,3,True,2026-10-14T03:44:00
+"P5 Full, static thresholds",0,888,anticipated,60,,5,True,2026-10-14T07:24:00
+"P5 Full, static thresholds",0,1036,at_max,,,10,False,2026-10-14T08:38:00
+"P5 Full, static thresholds",0,1621,at_max,,,10,False,2026-10-14T13:30:30
+"P5 Full, static thresholds",0,2375,at_max,,,10,False,2026-10-14T19:47:30
+"P5 Full, static thresholds",0,2547,at_max,,,10,False,2026-10-14T21:13:30
+"P5 Full, static thresholds",0,3389,anticipated,60,,3,True,2026-10-15T04:14:30
+"P5 Full, static thresholds",0,3642,anticipated,60,,3,True,2026-10-15T06:21:00
+"P5 Full, static thresholds",0,4416,at_max,,,10,False,2026-10-15T12:48:00
+"P5 Full, static thresholds",0,4647,at_max,,,10,False,2026-10-15T14:43:30
+"P5 Full, static thresholds",0,5208,at_max,,,10,False,2026-10-15T19:24:00
+"P5 Full, static thresholds",0,5806,anticipated,60,,4,True,2026-10-16T00:23:00
+"P5 Full, static thresholds",0,6076,anticipated,60,,3,True,2026-10-16T02:38:00
+"P5 Full, static thresholds",0,6761,anticipated,60,,3,True,2026-10-16T08:20:30
+"P5 Full, static thresholds",0,7239,at_max,,,10,False,2026-10-16T12:19:30
+"P5 Full, static thresholds",0,7859,at_max,,,10,False,2026-10-16T17:29:30
+"P5 Full, static thresholds",0,8450,anticipated,60,,3,True,2026-10-16T22:25:00
+"P5 Full, static thresholds",0,8807,anticipated,60,,3,True,2026-10-17T01:23:30
+"P5 Full, static thresholds",0,9197,anticipated,60,,4,True,2026-10-17T04:38:30
+"P5 Full, static thresholds",0,9696,anticipated,60,,3,True,2026-10-17T08:48:00
+"P5 Full, static thresholds",0,10201,at_max,,,10,False,2026-10-17T13:00:30
+"P5 Full, static thresholds",0,10872,at_max,,,10,False,2026-10-17T18:36:00
+"P5 Full, static thresholds",0,11160,anticipated,60,,3,True,2026-10-17T21:00:00
+"P5 Full, static thresholds",0,11593,anticipated,60,,5,True,2026-10-18T00:36:30
+"P5 Full, static thresholds",0,12165,anticipated,60,,3,True,2026-10-18T05:22:30
+"P5 Full, static thresholds",0,12531,anticipated,60,,3,True,2026-10-18T08:25:30
+"P5 Full, static thresholds",0,13067,at_max,,,10,False,2026-10-18T12:53:30
+"P5 Full, static thresholds",0,13560,at_max,,,10,False,2026-10-18T17:00:00
+"P5 Full, static thresholds",0,14353,anticipated,60,,3,True,2026-10-18T23:36:30
+"P5 Full, static thresholds",0,14832,anticipated,60,,3,True,2026-10-19T03:36:00
+"P5 Full, static thresholds",0,15321,anticipated,60,,3,True,2026-10-19T07:40:30
+"P5 Full, static thresholds",0,15720,at_max,,,10,False,2026-10-19T11:00:00
+"P5 Full, static thresholds",0,16330,at_max,,,10,False,2026-10-19T16:05:00
+"P5 Full, static thresholds",0,16591,at_max,,,10,False,2026-10-19T18:15:30
+"P5 Full, static thresholds",0,17409,anticipated,60,,3,True,2026-10-20T01:04:30
+"P5 Full, static thresholds",0,17737,anticipated,60,,3,True,2026-10-20T03:48:30
+"P6 Full, no cooldown",0,448,anticipated,60,,3,True,2026-10-14T03:44:00
+"P6 Full, no cooldown",0,888,anticipated,60,,5,True,2026-10-14T07:24:00
+"P6 Full, no cooldown",0,1036,at_max,,,10,False,2026-10-14T08:38:00
+"P6 Full, no cooldown",0,1621,at_max,,,10,False,2026-10-14T13:30:30
+"P6 Full, no cooldown",0,2375,at_max,,,10,False,2026-10-14T19:47:30
+"P6 Full, no cooldown",0,2547,at_max,,,10,False,2026-10-14T21:13:30
+"P6 Full, no cooldown",0,3389,anticipated,60,,3,True,2026-10-15T04:14:30
+"P6 Full, no cooldown",0,3642,anticipated,60,,3,True,2026-10-15T06:21:00
+"P6 Full, no cooldown",0,4416,at_max,,,10,False,2026-10-15T12:48:00
+"P6 Full, no cooldown",0,4647,at_max,,,10,False,2026-10-15T14:43:30
+"P6 Full, no cooldown",0,5208,at_max,,,10,False,2026-10-15T19:24:00
+"P6 Full, no cooldown",0,5806,anticipated,60,,3,True,2026-10-16T00:23:00
+"P6 Full, no cooldown",0,6076,anticipated,60,,3,True,2026-10-16T02:38:00
+"P6 Full, no cooldown",0,6761,anticipated,60,,3,True,2026-10-16T08:20:30
+"P6 Full, no cooldown",0,7239,at_max,,,10,False,2026-10-16T12:19:30
+"P6 Full, no cooldown",0,7859,at_max,,,10,False,2026-10-16T17:29:30
+"P6 Full, no cooldown",0,8450,anticipated,60,,3,True,2026-10-16T22:25:00
+"P6 Full, no cooldown",0,8807,anticipated,60,,3,True,2026-10-17T01:23:30
+"P6 Full, no cooldown",0,9197,anticipated,60,,3,True,2026-10-17T04:38:30
+"P6 Full, no cooldown",0,9696,anticipated,60,,3,True,2026-10-17T08:48:00
+"P6 Full, no cooldown",0,10201,at_max,,,10,False,2026-10-17T13:00:30
+"P6 Full, no cooldown",0,10872,at_max,,,10,False,2026-10-17T18:36:00
+"P6 Full, no cooldown",0,11160,anticipated,60,,3,True,2026-10-17T21:00:00
+"P6 Full, no cooldown",0,11593,anticipated,60,,3,True,2026-10-18T00:36:30
+"P6 Full, no cooldown",0,12165,anticipated,60,,3,True,2026-10-18T05:22:30
+"P6 Full, no cooldown",0,12531,anticipated,60,,3,True,2026-10-18T08:25:30
+"P6 Full, no cooldown",0,13067,at_max,,,10,False,2026-10-18T12:53:30
+"P6 Full, no cooldown",0,13560,at_max,,,10,False,2026-10-18T17:00:00
+"P6 Full, no cooldown",0,14353,anticipated,60,,3,True,2026-10-18T23:36:30
+"P6 Full, no cooldown",0,14832,anticipated,60,,3,True,2026-10-19T03:36:00
+"P6 Full, no cooldown",0,15321,anticipated,60,,3,True,2026-10-19T07:40:30
+"P6 Full, no cooldown",0,15720,at_max,,,10,False,2026-10-19T11:00:00
+"P6 Full, no cooldown",0,16330,at_max,,,10,False,2026-10-19T16:05:00
+"P6 Full, no cooldown",0,16591,at_max,,,10,False,2026-10-19T18:15:30
+"P6 Full, no cooldown",0,17409,anticipated,60,,3,True,2026-10-20T01:04:30
+"P6 Full, no cooldown",0,17737,anticipated,60,,3,True,2026-10-20T03:48:30
+"P7 P3, static thresholds",0,448,anticipated,60,,2,True,2026-10-14T03:44:00
+"P7 P3, static thresholds",0,888,anticipated,60,,2,True,2026-10-14T07:24:00
+"P7 P3, static thresholds",0,1036,anticipated,60,,4,True,2026-10-14T08:38:00
+"P7 P3, static thresholds",0,1621,anticipated,30,,7,True,2026-10-14T13:30:30
+"P7 P3, static thresholds",0,2375,anticipated,60,,10,True,2026-10-14T19:47:30
+"P7 P3, static thresholds",0,2547,at_max,,,10,False,2026-10-14T21:13:30
+"P7 P3, static thresholds",0,3389,anticipated,60,,2,True,2026-10-15T04:14:30
+"P7 P3, static thresholds",0,3642,anticipated,60,,2,True,2026-10-15T06:21:00
+"P7 P3, static thresholds",0,4416,anticipated,60,,2,True,2026-10-15T12:48:00
+"P7 P3, static thresholds",0,4647,anticipated,30,,5,True,2026-10-15T14:43:30
+"P7 P3, static thresholds",0,5208,anticipated,60,,8,True,2026-10-15T19:24:00
+"P7 P3, static thresholds",0,5806,anticipated,60,,2,True,2026-10-16T00:23:00
+"P7 P3, static thresholds",0,6076,anticipated,60,,2,True,2026-10-16T02:38:00
+"P7 P3, static thresholds",0,6761,anticipated,60,,2,True,2026-10-16T08:20:30
+"P7 P3, static thresholds",0,7239,anticipated,60,,2,True,2026-10-16T12:19:30
+"P7 P3, static thresholds",0,7859,anticipated,60,,5,True,2026-10-16T17:29:30
+"P7 P3, static thresholds",0,8450,anticipated,60,,2,True,2026-10-16T22:25:00
+"P7 P3, static thresholds",0,8807,anticipated,60,,2,True,2026-10-17T01:23:30
+"P7 P3, static thresholds",0,9197,anticipated,60,,2,True,2026-10-17T04:38:30
+"P7 P3, static thresholds",0,9696,anticipated,60,,2,True,2026-10-17T08:48:00
+"P7 P3, static thresholds",0,10201,anticipated,60,,2,True,2026-10-17T13:00:30
+"P7 P3, static thresholds",0,10872,anticipated,60,,5,True,2026-10-17T18:36:00
+"P7 P3, static thresholds",0,11160,anticipated,60,,2,True,2026-10-17T21:00:00
+"P7 P3, static thresholds",0,11593,anticipated,60,,2,True,2026-10-18T00:36:30
+"P7 P3, static thresholds",0,12165,anticipated,60,,2,True,2026-10-18T05:22:30
+"P7 P3, static thresholds",0,12531,anticipated,60,,2,True,2026-10-18T08:25:30
+"P7 P3, static thresholds",0,13067,anticipated,60,,2,True,2026-10-18T12:53:30
+"P7 P3, static thresholds",0,13560,anticipated,60,,5,True,2026-10-18T17:00:00
+"P7 P3, static thresholds",0,14353,anticipated,60,,2,True,2026-10-18T23:36:30
+"P7 P3, static thresholds",0,14832,anticipated,60,,2,True,2026-10-19T03:36:00
+"P7 P3, static thresholds",0,15321,anticipated,60,,2,True,2026-10-19T07:40:30
+"P7 P3, static thresholds",0,15720,anticipated,60,,2,True,2026-10-19T11:00:00
+"P7 P3, static thresholds",0,16330,anticipated,60,,5,True,2026-10-19T16:05:00
+"P7 P3, static thresholds",0,16591,anticipated,60,,8,True,2026-10-19T18:15:30
+"P7 P3, static thresholds",0,17409,anticipated,60,,2,True,2026-10-20T01:04:30
+"P7 P3, static thresholds",0,17737,anticipated,60,,2,True,2026-10-20T03:48:30
+"P8 P3, no cooldown",0,448,anticipated,60,,3,True,2026-10-14T03:44:00
+"P8 P3, no cooldown",0,888,anticipated,60,,3,True,2026-10-14T07:24:00
+"P8 P3, no cooldown",0,1036,anticipated,60,,10,True,2026-10-14T08:38:00
+"P8 P3, no cooldown",0,1621,at_max,,,10,False,2026-10-14T13:30:30
+"P8 P3, no cooldown",0,2375,at_max,,,10,False,2026-10-14T19:47:30
+"P8 P3, no cooldown",0,2547,anticipated,60,,10,True,2026-10-14T21:13:30
+"P8 P3, no cooldown",0,3389,anticipated,60,,3,True,2026-10-15T04:14:30
+"P8 P3, no cooldown",0,3642,anticipated,60,,3,True,2026-10-15T06:21:00
+"P8 P3, no cooldown",0,4416,at_max,,,10,True,2026-10-15T12:48:00
+"P8 P3, no cooldown",0,4647,at_max,,,10,False,2026-10-15T14:43:30
+"P8 P3, no cooldown",0,5208,at_max,,,10,False,2026-10-15T19:24:00
+"P8 P3, no cooldown",0,5806,anticipated,60,,3,True,2026-10-16T00:23:00
+"P8 P3, no cooldown",0,6076,anticipated,60,,3,True,2026-10-16T02:38:00
+"P8 P3, no cooldown",0,6761,anticipated,60,,3,True,2026-10-16T08:20:30
+"P8 P3, no cooldown",0,7239,anticipated,60,,3,True,2026-10-16T12:19:30
+"P8 P3, no cooldown",0,7859,at_max,,,10,False,2026-10-16T17:29:30
+"P8 P3, no cooldown",0,8450,anticipated,60,,3,True,2026-10-16T22:25:00
+"P8 P3, no cooldown",0,8807,anticipated,60,,3,True,2026-10-17T01:23:30
+"P8 P3, no cooldown",0,9197,anticipated,60,,3,True,2026-10-17T04:38:30
+"P8 P3, no cooldown",0,9696,anticipated,60,,3,True,2026-10-17T08:48:00
+"P8 P3, no cooldown",0,10201,anticipated,60,,3,True,2026-10-17T13:00:30
+"P8 P3, no cooldown",0,10872,at_max,,,10,False,2026-10-17T18:36:00
+"P8 P3, no cooldown",0,11160,anticipated,60,,3,True,2026-10-17T21:00:00
+"P8 P3, no cooldown",0,11593,anticipated,60,,3,True,2026-10-18T00:36:30
+"P8 P3, no cooldown",0,12165,anticipated,60,,3,True,2026-10-18T05:22:30
+"P8 P3, no cooldown",0,12531,anticipated,60,,3,True,2026-10-18T08:25:30
+"P8 P3, no cooldown",0,13067,anticipated,60,,3,True,2026-10-18T12:53:30
+"P8 P3, no cooldown",0,13560,at_max,,,10,False,2026-10-18T17:00:00
+"P8 P3, no cooldown",0,14353,anticipated,60,,3,True,2026-10-18T23:36:30
+"P8 P3, no cooldown",0,14832,anticipated,60,,3,True,2026-10-19T03:36:00
+"P8 P3, no cooldown",0,15321,anticipated,60,,3,True,2026-10-19T07:40:30
+"P8 P3, no cooldown",0,15720,anticipated,60,,3,True,2026-10-19T11:00:00
+"P8 P3, no cooldown",0,16330,at_max,,,10,False,2026-10-19T16:05:00
+"P8 P3, no cooldown",0,16591,at_max,,,10,False,2026-10-19T18:15:30
+"P8 P3, no cooldown",0,17409,anticipated,60,,3,True,2026-10-20T01:04:30
+"P8 P3, no cooldown",0,17737,anticipated,60,,3,True,2026-10-20T03:48:30
+P9 Tuned (config.yaml),0,448,anticipated,60,,2,True,2026-10-14T03:44:00
+P9 Tuned (config.yaml),0,888,anticipated,60,,2,True,2026-10-14T07:24:00
+P9 Tuned (config.yaml),0,1036,anticipated,60,,3,True,2026-10-14T08:38:00
+P9 Tuned (config.yaml),0,1621,anticipated,30,,5,True,2026-10-14T13:30:30
+P9 Tuned (config.yaml),0,2375,anticipated,60,,7,True,2026-10-14T19:47:30
+P9 Tuned (config.yaml),0,2547,anticipated,60,,8,True,2026-10-14T21:13:30
+P9 Tuned (config.yaml),0,3389,anticipated,60,,2,True,2026-10-15T04:14:30
+P9 Tuned (config.yaml),0,3642,anticipated,60,,2,True,2026-10-15T06:21:00
+P9 Tuned (config.yaml),0,4416,anticipated,60,,2,True,2026-10-15T12:48:00
+P9 Tuned (config.yaml),0,4647,anticipated,30,,4,True,2026-10-15T14:43:30
+P9 Tuned (config.yaml),0,5208,anticipated,60,,6,True,2026-10-15T19:24:00
+P9 Tuned (config.yaml),0,5806,anticipated,60,,2,True,2026-10-16T00:23:00
+P9 Tuned (config.yaml),0,6076,anticipated,60,,2,True,2026-10-16T02:38:00
+P9 Tuned (config.yaml),0,6761,anticipated,60,,2,True,2026-10-16T08:20:30
+P9 Tuned (config.yaml),0,7239,anticipated,60,,2,True,2026-10-16T12:19:30
+P9 Tuned (config.yaml),0,7859,anticipated,60,,4,True,2026-10-16T17:29:30
+P9 Tuned (config.yaml),0,8450,anticipated,60,,2,True,2026-10-16T22:25:00
+P9 Tuned (config.yaml),0,8807,anticipated,60,,2,True,2026-10-17T01:23:30
+P9 Tuned (config.yaml),0,9197,anticipated,60,,2,True,2026-10-17T04:38:30
+P9 Tuned (config.yaml),0,9696,anticipated,60,,2,True,2026-10-17T08:48:00
+P9 Tuned (config.yaml),0,10201,anticipated,60,,2,True,2026-10-17T13:00:30
+P9 Tuned (config.yaml),0,10872,anticipated,60,,4,True,2026-10-17T18:36:00
+P9 Tuned (config.yaml),0,11160,anticipated,60,,2,True,2026-10-17T21:00:00
+P9 Tuned (config.yaml),0,11593,anticipated,60,,2,True,2026-10-18T00:36:30
+P9 Tuned (config.yaml),0,12165,anticipated,60,,2,True,2026-10-18T05:22:30
+P9 Tuned (config.yaml),0,12531,anticipated,60,,2,True,2026-10-18T08:25:30
+P9 Tuned (config.yaml),0,13067,anticipated,60,,2,True,2026-10-18T12:53:30
+P9 Tuned (config.yaml),0,13560,anticipated,60,,4,True,2026-10-18T17:00:00
+P9 Tuned (config.yaml),0,14353,anticipated,60,,2,True,2026-10-18T23:36:30
+P9 Tuned (config.yaml),0,14832,anticipated,60,,2,True,2026-10-19T03:36:00
+P9 Tuned (config.yaml),0,15321,anticipated,60,,2,True,2026-10-19T07:40:30
+P9 Tuned (config.yaml),0,15720,anticipated,60,,2,True,2026-10-19T11:00:00
+P9 Tuned (config.yaml),0,16330,anticipated,60,,4,True,2026-10-19T16:05:00
+P9 Tuned (config.yaml),0,16591,anticipated,60,,6,True,2026-10-19T18:15:30
+P9 Tuned (config.yaml),0,17409,anticipated,60,,2,True,2026-10-20T01:04:30
+P9 Tuned (config.yaml),0,17737,anticipated,60,,2,True,2026-10-20T03:48:30

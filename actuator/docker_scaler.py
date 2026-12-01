@@ -184,6 +184,10 @@ class DockerActuator(ScalerInterface):
 
     # ------------------------------------------------------------------ actions
     def scale_up(self) -> bool:
+        # Recovery fix R3: last_error describes THIS call only, so the engine
+        # can tell a Docker failure (False + last_error) from the capacity
+        # guard (False, no error).
+        self.last_error = None
         self._ensure_image_pulled()
         current = self._workers()
         if len(current) >= self.max_containers:
@@ -260,6 +264,7 @@ class DockerActuator(ScalerInterface):
             return None
 
     def scale_down(self) -> bool:
+        self.last_error = None             # see scale_up
         current = self._workers()          # oldest -> newest
         if len(current) <= self.min_containers:
             return False

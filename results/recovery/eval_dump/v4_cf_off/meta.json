@@ -1,0 +1,207 @@
+{
+  "created": "2026-11-25T21:44:46",
+  "command": [
+    "eval_dump.py",
+    "--bundle",
+    "model/saved/proximascale_v4",
+    "--tag",
+    "v4_cf_off",
+    "--seeds",
+    "0",
+    "--no-counterfactual",
+    "--out-dir",
+    "results/recovery/eval_dump"
+  ],
+  "runtime_seconds": 147.7,
+  "settings": {
+    "seeds": [
+      0
+    ],
+    "n_passes": 30,
+    "std_multiplier": 2.0,
+    "upper_bound_calibration": {
+      "method": "binned",
+      "level": 0.95,
+      "edges": [
+        0.22192157086852823,
+        0.2563357747674179,
+        0.29471023409393615,
+        0.3602121869840686
+      ],
+      "q": [
+        5.546403123096911,
+        5.223965909693275,
+        5.192937136726688,
+        4.981523822610977,
+        5.384296830016954
+      ],
+      "fit_on": "validation period, rows 64800-71999 (model/tune_decisions.py --bundle model/saved/proximascale_v4)"
+    },
+    "counterfactual_at_inference": false,
+    "anomaly_z_threshold": 2.5,
+    "anomaly_min_cpu_percent": 5.0,
+    "table_ii_scale_threshold": 75.0,
+    "train_frac": 0.8,
+    "window_size": 10,
+    "horizon": 3,
+    "sampling_interval_seconds": 30,
+    "windows": 17988,
+    "windows_in_test_split": 17988,
+    "spike_onsets_in_test_split": 36
+  },
+  "data": {
+    "path": "data/collected/metrics.csv",
+    "sha256": "77d992a9023330114ca830ec1f230f9fc0e18b30de9efdff2056b9708cf9a822",
+    "rows": 90000,
+    "test_rows": 18000
+  },
+  "artifacts": {
+    "lstm": {
+      "path": "model/saved/proximascale_lstm.h5",
+      "sha256": "1556d46a4bae39625ed2ee9eec96c98883023f022c022b305f1595886b5fcb4c"
+    },
+    "feature_scaler": {
+      "path": "model/saved/scaler.pkl",
+      "sha256": "de80a87bf698f8ec2deb1b24232bfcc4241947ce7e4ca4d4ebf9ff649f90f16d"
+    },
+    "residual_scaler": {
+      "path": "model/saved/scaler_residual.pkl",
+      "sha256": "3d8e493bed567ebe9d7670e4ceea9e3f07be49bdd5722c0eb58cb3fb5ce0c2a9"
+    },
+    "prophet": {
+      "path": "model/saved/proximascale_prophet.pkl",
+      "sha256": "ca1edfaf2a9552b05a43bed040676a03c16babada5be6f06d77810bb51917917"
+    },
+    "univariate_lstm": {
+      "path": "model/saved/proximascale_lstm_univariate.h5",
+      "sha256": "a96a490f559312f700a2e6726c318da3d5e671586572b004d2b54d8fffabe992"
+    },
+    "univariate_scaler": {
+      "path": "model/saved/scaler_univariate.pkl",
+      "sha256": "6bf58e74205be70a9aa399be88da26a2f26911e8d31a5213407dd0955c877d4e"
+    }
+  },
+  "custom_artifacts": [],
+  "bundle": {
+    "path": "model/saved/proximascale_v4",
+    "files": {
+      "model/saved/proximascale_v4/config.json": "967a4c7b37ec973ab08ca3e72f7ea12128f8b78b4fb33a082f71dd69c7fe0be9",
+      "model/saved/proximascale_v4/seed0/feature_scaler.pkl": "1c990f331dffab376528194b4dc8fceced7a63e6590adf2effe79490a6ad16e9",
+      "model/saved/proximascale_v4/seed0/info.json": "9c1bcb0d73aa9282becfd11c17e20327b9cf928c6b223dbd493ea8186e680b03",
+      "model/saved/proximascale_v4/seed0/lstm.h5": "9218c068efe24eacde5ced79c3183a8b51d58783c3b27f761241856f9ebee06e",
+      "model/saved/proximascale_v4/seed0/target_scaler.pkl": "375f6f96f460952979ea937a773c66a5806118bc0b2726a73d4261b6c186c4fb",
+      "model/saved/proximascale_v4/seed1/feature_scaler.pkl": "1c990f331dffab376528194b4dc8fceced7a63e6590adf2effe79490a6ad16e9",
+      "model/saved/proximascale_v4/seed1/info.json": "1665bca7a2067c4d92448e01390938a363cdd360d36dc7d91d077bd05ae3c1bd",
+      "model/saved/proximascale_v4/seed1/lstm.h5": "98184ac03239b27867915dd90e8eb655d7692e175abbed89a28fdb45603497ae",
+      "model/saved/proximascale_v4/seed1/target_scaler.pkl": "375f6f96f460952979ea937a773c66a5806118bc0b2726a73d4261b6c186c4fb",
+      "model/saved/proximascale_v4/seed2/feature_scaler.pkl": "1c990f331dffab376528194b4dc8fceced7a63e6590adf2effe79490a6ad16e9",
+      "model/saved/proximascale_v4/seed2/info.json": "4d46859459962e31718c0e1374e8f316fc5aa284019fd369b15d9bafbce70b76",
+      "model/saved/proximascale_v4/seed2/lstm.h5": "f27fa89d7b3cdc105c24020bccb023dbc91e80280e385dd80c9fa24b2be9fba0",
+      "model/saved/proximascale_v4/seed2/target_scaler.pkl": "375f6f96f460952979ea937a773c66a5806118bc0b2726a73d4261b6c186c4fb"
+    }
+  },
+  "git": {
+    "commit": "139e42b8192bbeb8308c71715b4e583c156c1967",
+    "uncommitted_changes": [
+      "actuator/docker_scaler.py",
+      "config.yaml",
+      "dashboard/live_plot.py",
+      "dashboard/results/exp2_lead_time.png",
+      "dashboard/results/exp3_latency.png",
+      "dashboard/results/exp4_oscillation.png",
+      "dashboard/results_charts.py",
+      "decision/engine.py",
+      "main.py",
+      "model/eval_dump.py",
+      "model/predict.py",
+      "monitoring/collector.py",
+      "tests/test_bugfix_pass.py",
+      "tests/test_collector_post_scaling.py"
+    ]
+  },
+  "versions": {
+    "python": "3.11.9",
+    "tensorflow": "2.21.0",
+    "keras": "3.14.0",
+    "prophet": "1.3.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0"
+  },
+  "columns": {
+    "seed": "MC Dropout seed this file was made with",
+    "window_start": "first of the 10 input rows (test-split row index)",
+    "t": "last input row, i.e. 'now' (test-split row index, as in evaluate.py)",
+    "target": "row being forecast, t+3, about 90 s ahead (test-split row index)",
+    "row_target": "the target row's index in the full metrics.csv",
+    "ts_t": "timestamp of row t",
+    "ts_target": "timestamp of the target row",
+    "current_cpu": "raw CPU at t; also the persistence ('Reactive') forecast",
+    "actual_t1": "raw CPU at t+1",
+    "actual_t2": "raw CPU at t+2",
+    "actual_t3": "raw CPU at t+3 (what Table II scores against)",
+    "true_cpu_t3": "generator's CPU at t+3 before its post-scaling 0.8x drop (equals actual_t3 on every other row)",
+    "regime_t3": "generator regime of the target row: normal, ramp, hold, decay or post_scaling",
+    "post_scaling_in_window": "whether any of the 10 input rows is post_scaling",
+    "univariate_t3": "univariate LSTM forecast for t+3 (evaluate.py's baseline)",
+    "prophet_t1": "Prophet-alone forecast for t+1",
+    "prophet_t2": "Prophet-alone forecast for t+2",
+    "prophet_t3": "Prophet-alone forecast for t+3",
+    "hybrid_mean_t1": "ProximaScale forecast for t+1: Prophet + MC-mean residual, unclamped",
+    "hybrid_mean_t2": "ProximaScale forecast for t+2: Prophet + MC-mean residual, unclamped",
+    "hybrid_mean_t3": "ProximaScale forecast for t+3: Prophet + MC-mean residual, unclamped",
+    "hybrid_std_t1": "MC Dropout sigma for t+1 in CPU points (population sd over passes, as uncertainty.py computes it)",
+    "hybrid_std_t2": "MC Dropout sigma for t+2 in CPU points (population sd over passes, as uncertainty.py computes it)",
+    "hybrid_std_t3": "MC Dropout sigma for t+3 in CPU points (population sd over passes, as uncertainty.py computes it)",
+    "hybrid_upper_t3": "hybrid_mean_t3 + 2 x hybrid_std_t3, unclamped",
+    "predicted_load": "predict_load() output 1: hybrid_mean_t3 clamped to 0-100",
+    "upper_bound": "predict_load() output 2: hybrid_upper_t3 clamped to 0-100",
+    "anomaly_flag": "predict_load() output 3"
+  },
+  "table_ii_check": [
+    {
+      "Method": "Reactive",
+      "RMSE": 6.6441007810699935,
+      "RMSE sd": 0.0,
+      "MAE": 3.915406382032466,
+      "MAE sd": 0.0,
+      "Avg Lead Time (s)": 0.0,
+      "Avg Lead Time (s) sd": 0.0,
+      "Oscillations": 72.0,
+      "Oscillations sd": 0.0
+    },
+    {
+      "Method": "Univariate LSTM",
+      "RMSE": 5.131286694759339,
+      "RMSE sd": 0.0,
+      "MAE": 3.0254911363328967,
+      "MAE sd": 0.0,
+      "Avg Lead Time (s)": 38.333333333333336,
+      "Avg Lead Time (s) sd": 0.0,
+      "Oscillations": 102.0,
+      "Oscillations sd": 0.0
+    },
+    {
+      "Method": "Prophet Alone",
+      "RMSE": 10.154144067721365,
+      "RMSE sd": 0.0,
+      "MAE": 4.675231966227523,
+      "MAE sd": 0.0,
+      "Avg Lead Time (s)": 0.0,
+      "Avg Lead Time (s) sd": 0.0,
+      "Oscillations": 0.0,
+      "Oscillations sd": 0.0
+    },
+    {
+      "Method": "Hybrid (Full)",
+      "RMSE": 4.346602915461891,
+      "RMSE sd": 0.0,
+      "MAE": 2.678029635381152,
+      "MAE sd": 0.0,
+      "Avg Lead Time (s)": 58.333333333333336,
+      "Avg Lead Time (s) sd": 0.0,
+      "Oscillations": 84.0,
+      "Oscillations sd": 0.0
+    }
+  ]
+}

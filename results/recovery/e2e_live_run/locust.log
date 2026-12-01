@@ -1,0 +1,27 @@
+[2026-11-25 21:20:45,643] BANKAI/INFO/locust.main: Starting Locust 2.43.4
+[2026-11-25 21:20:45,643] BANKAI/INFO/locust.main: Run time limit set to 150 seconds
+[2026-11-25 21:20:45,644] BANKAI/INFO/locust.runners: Ramping to 20 users at a rate of 5.00 per second
+[2026-11-25 21:20:48,668] BANKAI/INFO/locust.runners: All users spawned: {"SpikeUser": 20} (20 total users)
+[2026-11-25 21:23:14,987] BANKAI/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-25 21:23:15,181] BANKAI/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /work/heavy                                                                     3125 2380(76.16%) |    752       4   12523     21 |   23.04       17.55
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3125 2380(76.16%) |    752       4   12523     21 |   23.04       17.55
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /work/heavy                                                                            21     28     39   2800   2900   2900   3000   3100  12000  13000  13000   3125
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             21     28     39   2800   2900   2900   3000   3100  12000  13000  13000   3125
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+2220               GET /work/heavy: HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: /work/heavy')          
+150                GET /work/heavy: ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None)
+10                 GET /work/heavy: RemoteDisconnected('Remote end closed connection without response')                
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

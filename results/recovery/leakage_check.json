@@ -1,0 +1,16 @@
+{
+  "prophet_history_rows": 72000,
+  "prophet_history_last": "2026-10-13 23:59:30",
+  "test_period_first_timestamp": "2026-10-14 00:00:00",
+  "prophet_sees_test": false,
+  "conformal_fit_on": "validation period, rows 64800-71999 (model/tune_decisions.py --bundle model/saved/proximascale_v4)",
+  "tuning_rows": [
+    64800,
+    72000
+  ],
+  "tuning_sees_test": false,
+  "scalers_fit_on_fit_rows_only": true,
+  "early_stopping_monitor": "val_loss on validation rows cut..train_len",
+  "v4_selected_by": "model/unseen_eval.py, rule fixed before training: original validation RMSE within 2% of v3 (4.058 vs 4.023) and lower varied validation RMSE (3.984 vs 5.038)",
+  "any_test_leakage_found": false
+}

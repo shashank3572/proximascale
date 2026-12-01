@@ -1,0 +1,60 @@
+2026-11-25T21:04:49.873363 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 | Post-scaling: False
+2026-11-25T21:05:19.368613 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:05:49.383114 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:06:19.390450 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:06:49.426999 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:07:19.419635 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:07:49.530979 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:08:19.494654 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:08:49.514599 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:09:19.538097 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:09:49.563949 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:10:19.590527 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:10:49.613894 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:11:19.623551 | Container CPU: 0.03% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:11:49.662004 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:12:19.704936 | Container CPU: 0.04% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:12:49.709877 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:13:19.754150 | Container CPU: 0.03% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:13:49.803713 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:14:19.808643 | Container CPU: 0.03% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:14:49.836424 | Container CPU: 0.03% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:15:19.844496 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:15:48.854423 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:16:18.856020 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:16:48.846365 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:17:18.860285 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:17:48.860396 | Container CPU: 0.02% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:18:18.832271 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:18:50.877810 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:19:20.890470 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:19:50.911677 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:20:20.953204 | Container CPU: 0.01% | Container Memory: 0.29% | Requests: 0 (0.00/s) | Post-scaling: False
+2026-11-25T21:20:53.738754 | Container CPU: 100.0% | Container Memory: 0.36% | Requests: 55 (1.83/s) | Post-scaling: False
+2026-11-25T21:21:23.704020 | Container CPU: 100.0% | Container Memory: 0.37% | Requests: 199 (6.64/s) | Post-scaling: False
+2026-11-25T21:21:53.680551 | Container CPU: 100.0% | Container Memory: 0.37% | Requests: 201 (6.69/s) | Post-scaling: False
+2026-11-25T21:22:23.622688 | Container CPU: 100.0% | Container Memory: 0.37% | Requests: 203 (6.75/s) | Post-scaling: False
+2026-11-25 21:22:52,075 [WARNING] reset endpoint unreachable after 2 attempt(s) (HTTP 500); falling back to SQLite
+2026-11-25T21:22:52.088138 | Container CPU: 28.96% | Container Memory: 0.36% | Requests: 0 | Post-scaling: False
+2026-11-25 21:23:24,230 [WARNING] collection skipped: Docker daemon unavailable: 500 Server Error for http+docker://localnpipe/v1.54/containers/proximascale-app/json: Internal Server Error
+2026-11-25T21:23:24.230110 | collection skipped: Docker daemon unavailable: 500 Server Error for http+docker://localnpipe/v1.54/containers/proximascale-app/json: Internal Server Error
+2026-11-25 21:23:38,234 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:23:38.234052 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:23:56,238 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:23:56.238936 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:24:22,246 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:24:22.246485 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:25:02,254 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:25:02.254901 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:25:42,261 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:25:42.262115 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:26:22,266 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:26:22.266195 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:27:02,273 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:27:02.273138 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:27:42,281 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:27:42.281916 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:28:22,290 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:28:22.290502 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25 21:29:02,299 [WARNING] collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error
+2026-11-25T21:29:02.299542 | collection skipped: Docker daemon unavailable: Error while fetching server API version: 500 Server Error for http+docker://localnpipe/version: Internal Server Error

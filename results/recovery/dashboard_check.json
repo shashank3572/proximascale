@@ -1,0 +1,47 @@
+{
+  "events_file": "D:\\proximascale\\logs\\events.csv",
+  "rows": 15,
+  "newest_row": "2026-11-25T22:08:37.219339",
+  "checked_at": "2026-11-25T22:18:46",
+  "A_as_left": {
+    "exceptions": [],
+    "errors": [],
+    "warnings": [
+      "Data is stale: newest decision was 610s ago. Is `python main.py` still running?"
+    ],
+    "success": [],
+    "captions": [
+      "`request_rate` counts workload requests inside ONE collector poll window (default 30 s) \u2014 not requests per second. The app also reports the measured window length at /request-rate/reset.",
+      "Last scale_up driven by: CPU% 89%, Memory% 5%, Request Rate 7%"
+    ],
+    "metrics": {
+      "Worker containers (pool, no traffic)": "0",
+      "Actual CPU%": "0.0",
+      "Predicted CPU%": "0.0",
+      "Upper threshold (effective)": "60.0",
+      "Lead before last 75% breach (s)": "0"
+    },
+    "charts": 3,
+    "pool_label_present": true
+  },
+  "B_shifted_to_now": {
+    "exceptions": [],
+    "errors": [],
+    "warnings": [],
+    "success": [],
+    "captions": [
+      "Live \u2014 newest decision 0s ago. Forecast mode: legacy_delta_calibrated",
+      "`request_rate` counts workload requests inside ONE collector poll window (default 30 s) \u2014 not requests per second. The app also reports the measured window length at /request-rate/reset.",
+      "Last scale_up driven by: CPU% 89%, Memory% 5%, Request Rate 7%"
+    ],
+    "metrics": {
+      "Worker containers (pool, no traffic)": "0",
+      "Actual CPU%": "0.0",
+      "Predicted CPU%": "0.0",
+      "Upper threshold (effective)": "60.0",
+      "Lead before last 75% breach (s)": "0"
+    },
+    "charts": 3,
+    "pool_label_present": true
+  }
+}
